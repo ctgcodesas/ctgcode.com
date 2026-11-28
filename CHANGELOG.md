@@ -941,3 +941,23 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 - No se unifican a un solo término a propósito. «Responsable del Tratamiento» es la figura que define la Ley 1581 de 2012: una política de privacidad colombiana tiene que identificarla con ese nombre, y cambiarlo por la marca perdería el enganche con la norma. En los Términos ese rol no existe —ahí la parte es el proveedor y nada más—, así que forzar «Responsable» allí sería inventarse una figura. Cada documento conserva el término que le toca; lo que faltaba era decir en voz alta que son la misma persona jurídica.
 - El cuerpo de la Privacidad sigue usando «el Responsable» en la cláusula de habeas data, que es justo donde el rol legal importa.
 
+
+## [1.0.4] - 2026-11-28
+
+### Cambiado
+
+- **Los `<title>` dicen qué vende el estudio.** La home llevaba la marca y el eslogan («CTG Code — Construyendo el futuro digital desde el Caribe») y las páginas internas, una sola palabra («Servicios — CTG Code»): ninguna competía por lo que alguien de verdad escribe en un buscador. Ahora la home es «Desarrollo de software a la medida en Cartagena — CTG Code», Servicios nombra las tres líneas de trabajo y Proyectos dice qué hay dentro. El H1 no cambia: el eslogan sigue siendo el titular del hero y sigue viajando en `og:title`/`twitter:title`, que es donde funciona (en redes, no en el buscador).
+- **Las meta descriptions caben en el resultado.** La de la home tenía 102 caracteres y no mencionaba las automatizaciones; las de Servicios y las tres plantillas pasaban de 200 y Google las cortaba a media frase. Todas quedan entre 140 y 160, con lo esencial delante. La home tiene ahora una description propia y el texto visible del hero sigue intacto.
+
+### Corregido
+
+- **El sitemap escondía las páginas en inglés.** Cada URL en inglés solo aparecía como alternativa dentro del bloque español; ahora cada idioma tiene su propio `<url>` con el grupo completo de alternativas, como pide Google para sitios multilingües. Además, el sitemap declaraba `hreflang="es"` mientras el `<head>` decía `es-CO`, y no tenía `x-default`: las dos fuentes vuelven a decir exactamente lo mismo.
+- **Los enlaces a las demos pagaban una redirección por clic.** Se escribían sin barra final y el servidor los mandaba a la versión con barra con un 301. Los dieciocho `demoUrl` (plantillas y automatizaciones, en los dos idiomas) ya apuntan a la URL definitiva.
+- **`llms.txt` no decía de cuándo era.** Gana la línea `Actualizado`, para que un asistente sepa qué tan fresco es lo que cita.
+
+### Técnico
+
+- Nuevo `homeMeta` (title y description de la home) y `seoTitle` en `projectsPage`/`servicesPage`. `metaTitle` se conserva corto porque también es la miga de pan visible; el `<title>` sale de `seoTitle`.
+- `Layout` acepta `ogTitle` opcional para separar la tarjeta social del título del buscador; si no se pasa, se usa `title`.
+- El sitemap deja la opción `i18n` de `@astrojs/sitemap` y arma los grupos en `serialize`: es la única forma de que el `hreflang` sea `es-CO` y lleve `x-default`, igual que el `<head>`.
+- Sin `lastmod` a propósito: la integración solo sabe poner la fecha del build en todas las URL, y una fecha que cambia en cada despliegue enseña a Google a ignorarla.

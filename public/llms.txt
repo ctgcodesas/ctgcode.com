@@ -2,6 +2,8 @@
 
 > Estudio de software en Cartagena de Indias (Colombia). Desarrollo de software a la medida y sitios web de alto rendimiento, con arquitectura limpia y velocidad medida, para clientes en Colombia y el resto del mundo.
 
+> Actualizado: 2026-11-28
+
 CTG Code es el estudio de David Serrano. Trabaja en remoto a nivel nacional e internacional. Cada proyecto se cotiza a precio cerrado sobre un alcance acordado, con hitos definidos y 30 días de garantía post-entrega. El sitio es bilingüe: español (por defecto) e inglés.
 
 ## Servicios

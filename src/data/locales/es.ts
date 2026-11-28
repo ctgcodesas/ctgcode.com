@@ -14,6 +14,11 @@ const es: LocaleSchema = {
         openMenu: 'Abrir menú',
         closeMenu: 'Cerrar menú',
     },
+    homeMeta: {
+        title: 'Desarrollo de software a la medida en Cartagena — CTG Code',
+        description:
+            'Estudio de software en Cartagena de Indias: desarrollo a la medida, sitios web de alto rendimiento y automatizaciones, con precio cerrado y entrega por hitos.',
+    },
     hero: {
         eyebrow: 'Estudio de software · Cartagena',
         title: 'Construyendo el futuro digital desde el Caribe',
@@ -138,7 +143,8 @@ const es: LocaleSchema = {
     projectsPage: {
         metaTitle: 'Proyectos',
         metaDescription:
-            'Lo que CTG Code tiene a bordo: sitios en producción, Helio (nuestro sistema de gestión para talleres), tres plantillas web y tres automatizaciones listas para adaptar.',
+            'Sitios en producción, Helio (gestión para talleres), tres plantillas web y tres automatizaciones listas para adaptar: lo que CTG Code tiene a bordo.',
+        seoTitle: 'Proyectos, plantillas web y automatizaciones',
         eyebrow: 'bitácora de a bordo',
         title: 'Todo lo que llevamos a bordo',
         lead: 'Lo entregado, lo que se está construyendo y lo que ya está listo para adaptar. Sin maquetas de relleno: cada asiento dice en qué punto está.',
@@ -213,7 +219,7 @@ const es: LocaleSchema = {
                         'Asesores financieros',
                         'Arquitectos',
                     ],
-                    demoUrl: '/plantilla-servicios-profesionales',
+                    demoUrl: '/plantilla-servicios-profesionales/',
                 },
                 {
                     slug: 'negocios-locales',
@@ -227,7 +233,7 @@ const es: LocaleSchema = {
                         'Tiendas',
                         'Gimnasios',
                     ],
-                    demoUrl: '/plantilla-negocio-local',
+                    demoUrl: '/plantilla-negocio-local/',
                 },
                 {
                     slug: 'startups-productos',
@@ -240,7 +246,7 @@ const es: LocaleSchema = {
                         'Lanzamientos',
                         'Productos digitales',
                     ],
-                    demoUrl: '/plantilla-producto-startup',
+                    demoUrl: '/plantilla-producto-startup/',
                 },
             ],
         },
@@ -261,7 +267,7 @@ const es: LocaleSchema = {
                         'Registro de entradas y salidas',
                         'Reportes de asistencia',
                     ],
-                    demoUrl: '/automatizacion-control-acceso',
+                    demoUrl: '/automatizacion-control-acceso/',
                 },
                 {
                     slug: 'motor-reservas',
@@ -274,7 +280,7 @@ const es: LocaleSchema = {
                         'Confirmaciones y recordatorios',
                         'Cancelaciones que liberan el cupo',
                     ],
-                    demoUrl: '/automatizacion-reservas',
+                    demoUrl: '/automatizacion-reservas/',
                 },
                 {
                     slug: 'alertas-facturacion',
@@ -287,7 +293,7 @@ const es: LocaleSchema = {
                         'Calendario de avisos configurable',
                         'Historial de lo enviado a cada cliente',
                     ],
-                    demoUrl: '/automatizacion-alertas-facturacion',
+                    demoUrl: '/automatizacion-alertas-facturacion/',
                 },
             ],
         },
@@ -301,7 +307,8 @@ const es: LocaleSchema = {
     servicesPage: {
         metaTitle: 'Servicios',
         metaDescription:
-            'La carta completa de CTG Code: cada servicio a fondo —qué incluye y para quién—, cómo trabajamos por hitos y nuestros compromisos. Software a la medida, web de alto rendimiento y automatización.',
+            'Software a la medida, web de alto rendimiento y automatizaciones: qué incluye cada servicio, para quién es y cómo trabajamos por hitos y a precio cerrado.',
+        seoTitle: 'Software a la medida, web y automatizaciones',
         eyebrow: 'carta de servicios',
         title: 'Ingeniería de software, servicio por servicio',
         titleMark: 'servicio por servicio',
@@ -614,7 +621,7 @@ const es: LocaleSchema = {
                 slug: 'plantillas/servicios-profesionales',
                 metaTitle: 'Plantilla web para servicios profesionales',
                 metaDescription:
-                    'Landing de una página para consultoras, despachos y firmas: servicios, trayectoria, indicadores y contacto. Astro estático, con dominio y hosting del primer año. Desde $1.400.000 COP, entrega en 4–6 días hábiles.',
+                    'Landing de una página para consultoras, despachos y firmas: servicios, trayectoria y contacto. Con dominio y hosting del primer año. Desde $1.400.000 COP.',
                 crumb: 'Plantilla · Servicios profesionales',
                 eyebrow: 'plantilla 01 · servicios profesionales',
                 title: 'La página de quien vende criterio',
@@ -771,7 +778,7 @@ const es: LocaleSchema = {
                 slug: 'plantillas/negocio-local',
                 metaTitle: 'Plantilla web para negocios locales',
                 metaDescription:
-                    'Landing de una página para restaurantes, salones, talleres y tiendas: carta o catálogo, galería, horarios, mapa y WhatsApp. Astro estático, con dominio y hosting del primer año. Desde $1.500.000 COP.',
+                    'Landing para restaurantes, salones, talleres y tiendas: carta o catálogo, horarios, mapa y WhatsApp. Con dominio y hosting del primer año. Desde $1.500.000 COP.',
                 crumb: 'Plantilla · Negocio local',
                 eyebrow: 'plantilla 02 · negocios locales',
                 title: 'La página del negocio que se busca desde la calle',
@@ -928,7 +935,7 @@ const es: LocaleSchema = {
                 slug: 'plantillas/producto-startup',
                 metaTitle: 'Plantilla web para productos y startups',
                 metaDescription:
-                    'Landing de una página para SaaS, apps y lanzamientos: problema, funcionalidades, cómo funciona, planes y preguntas frecuentes. Astro estático, con dominio y hosting del primer año. Desde $1.600.000 COP.',
+                    'Landing para SaaS, apps y lanzamientos: funcionalidades, planes y preguntas frecuentes. Con dominio y hosting del primer año. Desde $1.600.000 COP.',
                 crumb: 'Plantilla · Producto y startup',
                 eyebrow: 'plantilla 03 · productos y startups',
                 title: 'La página de lo que todavía hay que explicar',

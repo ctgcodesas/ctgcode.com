@@ -68,9 +68,12 @@ for (const pageName of routePageNames) {
     englishUrl,
     defaultPath: normalizePathname(defaultPath),
     englishPath: normalizePathname(englishPath),
+    // `lang` es lo que la integración escribe como `hreflang`: debe coincidir
+    // EXACTAMENTE con lo que declara el <head> (Layout.astro), x-default incluido.
     links: [
-      { lang: "es", hreflang: "es-CO", url: defaultUrl },
-      { lang: "en", hreflang: "en", url: englishUrl },
+      { lang: "es-CO", url: defaultUrl },
+      { lang: "en", url: englishUrl },
+      { lang: "x-default", url: defaultUrl },
     ],
   };
 
@@ -89,13 +92,8 @@ export default defineConfig({
   site: "https://ctgcode.com",
   integrations: [
     sitemap({
-      i18n: {
-        defaultLocale: "es",
-        locales: {
-          es: "es",
-          en: "en",
-        },
-      },
+      /* Sin la opción `i18n` de la integración: los grupos de idioma (con
+         `es-CO` y x-default, igual que el <head>) los arma `serialize`. */
       /**
        * Mientras falten los datos del responsable, los documentos legales ya
        * salen del índice desde el Layout (`legalDataPending` → `noindex`).
@@ -105,10 +103,11 @@ export default defineConfig({
       filter: (page) => !(legalDataPending && LEGAL_URLS.has(page)),
 
       /**
-       * Agrupa cada ruta localizada en un único elemento del sitemap: el
-       * español queda como URL canónica y el inglés se añade como alternativa
-       * con su `hreflang`. Esto evita que el build emita entradas separadas para
-       * `/` y `/en/`, `/privacidad/` y `/en/privacy/`, etc.
+       * Cada idioma lleva SU PROPIO <url> (así lo pide Google para sitios
+       * multilingües) y todos repiten el grupo completo de alternativas,
+       * incluida la propia y el x-default. Antes el inglés solo existía como
+       * alternativa dentro del bloque español y dependía de que Google lo
+       * descubriera por ahí.
        */
       serialize: (item) => {
         const currentPath = normalizePathname(new URL(item.url).pathname);
@@ -118,13 +117,12 @@ export default defineConfig({
           return item;
         }
 
-        if (currentPath === group.englishPath) {
-          return undefined;
-        }
-
         return {
           ...item,
-          url: group.defaultUrl,
+          url:
+            currentPath === group.englishPath
+              ? group.englishUrl
+              : group.defaultUrl,
           links: group.links,
         };
       },

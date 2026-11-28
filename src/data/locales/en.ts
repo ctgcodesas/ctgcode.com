@@ -14,6 +14,11 @@ const en: LocaleSchema = {
         openMenu: 'Open menu',
         closeMenu: 'Close menu',
     },
+    homeMeta: {
+        title: 'Custom software development in Cartagena — CTG Code',
+        description:
+            'Software studio in Cartagena de Indias, Colombia: custom software, high-performance websites and automation, with fixed pricing and milestone-based delivery.',
+    },
     hero: {
         eyebrow: 'Software studio · Cartagena',
         title: 'Building the digital future from the Caribbean',
@@ -139,6 +144,7 @@ const en: LocaleSchema = {
         metaTitle: 'Projects',
         metaDescription:
             'What CTG Code has on board: live sites, Helio (our management system for repair shops), three web templates and three automations ready to adapt.',
+        seoTitle: 'Projects, web templates and automations',
         eyebrow: "ship's log",
         title: 'Everything we have on board',
         lead: 'What we have shipped, what we are building, and what is already there to adapt. No filler mockups: every entry says exactly where it stands.',
@@ -213,7 +219,7 @@ const en: LocaleSchema = {
                         'Financial advisors',
                         'Architects',
                     ],
-                    demoUrl: '/en/template-professional-services',
+                    demoUrl: '/en/template-professional-services/',
                 },
                 {
                     slug: 'local-business',
@@ -227,7 +233,7 @@ const en: LocaleSchema = {
                         'Shops',
                         'Gyms',
                     ],
-                    demoUrl: '/en/template-local-business',
+                    demoUrl: '/en/template-local-business/',
                 },
                 {
                     slug: 'startups-products',
@@ -240,7 +246,7 @@ const en: LocaleSchema = {
                         'Launches',
                         'Digital products',
                     ],
-                    demoUrl: '/en/template-startup-product',
+                    demoUrl: '/en/template-startup-product/',
                 },
             ],
         },
@@ -261,7 +267,7 @@ const en: LocaleSchema = {
                         'Entry and exit log',
                         'Attendance reports',
                     ],
-                    demoUrl: '/en/automation-access-control',
+                    demoUrl: '/en/automation-access-control/',
                 },
                 {
                     slug: 'booking-engine',
@@ -274,7 +280,7 @@ const en: LocaleSchema = {
                         'Confirmations and reminders',
                         'Cancellations that free the slot',
                     ],
-                    demoUrl: '/en/automation-bookings',
+                    demoUrl: '/en/automation-bookings/',
                 },
                 {
                     slug: 'billing-alerts',
@@ -287,7 +293,7 @@ const en: LocaleSchema = {
                         'Configurable notice schedule',
                         'History of everything sent to each customer',
                     ],
-                    demoUrl: '/en/automation-billing-alerts',
+                    demoUrl: '/en/automation-billing-alerts/',
                 },
             ],
         },
@@ -301,7 +307,8 @@ const en: LocaleSchema = {
     servicesPage: {
         metaTitle: 'Services',
         metaDescription:
-            'The full catalogue from CTG Code: every service in depth —what it includes and who it is for—, how we work by milestones and our commitments. Custom software, high-performance web and automation.',
+            'Custom software, high-performance web and automation: what each service includes, who it is for and how we work by milestones at a fixed price.',
+        seoTitle: 'Custom software, web and automation services',
         eyebrow: 'services catalogue',
         title: 'Software engineering, service by service',
         titleMark: 'service by service',
@@ -614,7 +621,7 @@ const en: LocaleSchema = {
                 slug: 'templates/professional-services',
                 metaTitle: 'Professional services website template',
                 metaDescription:
-                    'One-page site for consultancies, firms and practices: services, track record, indicators and contact. Static Astro, domain and hosting for the first year. From USD $560, delivered in 4–6 business days.',
+                    'One-page site for consultancies, firms and practices: services, track record and contact. Domain and hosting for the first year included. From USD $560.',
                 crumb: 'Template · Professional services',
                 eyebrow: 'template 01 · professional services',
                 title: 'The site for people who sell judgement',
@@ -771,7 +778,7 @@ const en: LocaleSchema = {
                 slug: 'templates/local-business',
                 metaTitle: 'Local business website template',
                 metaDescription:
-                    'One-page site for restaurants, salons, workshops and shops: menu or catalogue, gallery, opening hours, map and WhatsApp. Static Astro, domain and hosting for the first year. From USD $600.',
+                    'One-page site for restaurants, salons, workshops and shops: menu or catalogue, opening hours, map and WhatsApp. Domain and hosting for year one. From USD $600.',
                 crumb: 'Template · Local business',
                 eyebrow: 'template 02 · local business',
                 title: 'The site for a business people look up from the street',
@@ -928,7 +935,7 @@ const en: LocaleSchema = {
                 slug: 'templates/startup-product',
                 metaTitle: 'Startup and product website template',
                 metaDescription:
-                    'One-page site for SaaS, apps and launches: problem, features, how it works, plans and frequently asked questions. Static Astro, domain and hosting for the first year. From USD $640.',
+                    'One-page site for SaaS, apps and launches: features, how it works, plans and FAQ. Domain and hosting for the first year included. From USD $640.',
                 crumb: 'Template · Startup and product',
                 eyebrow: 'template 03 · startups and products',
                 title: 'The site for what still needs explaining',

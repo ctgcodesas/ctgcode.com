@@ -28,10 +28,17 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = locales[lang];
-const title = `CTG Code — ${t.hero.title}`;
+// El eslogan es el H1 y la tarjeta en redes; el <title> dice qué se vende.
+const ogTitle = `CTG Code — ${t.hero.title}`;
 ---
 
-<Layout title={title} description={t.hero.description} pageName="home" lang={lang}>
+<Layout
+  title={t.homeMeta.title}
+  description={t.homeMeta.description}
+  ogTitle={ogTitle}
+  pageName="home"
+  lang={lang}
+>
   <Navbar lang={lang} pageName="home" />
 
   <main class="descent">

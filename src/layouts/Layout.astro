@@ -15,13 +15,15 @@ import monoWoff2 from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-
 interface Props {
   title: string;
   description: string;
+  /** Título para redes (og/twitter). Si falta, se usa `title`. */
+  ogTitle?: string;
   pageName: string;
   lang?: keyof typeof locales;
 }
 
 // El idioma llega por prop (no por params): así funciona igual en la raíz (es)
 // que en /en, sin depender de un segmento dinámico de ruta.
-const { title, description, pageName, lang = 'es' } = Astro.props;
+const { title, description, ogTitle = title, pageName, lang = 'es' } = Astro.props;
 
 const googleAnalyticsId = 'G-7XZMZNVW3L';
 const googleAdsId = 'AW-18316357590';
@@ -130,23 +132,23 @@ const schema = buildSchema({
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={title} />
+    <meta property="og:image:alt" content={ogTitle} />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:locale:alternate" content={ogLocaleAlt} />
 
     <!-- 5. Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonicalUrl} />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:image:alt" content={title} />
+    <meta name="twitter:image:alt" content={ogTitle} />
 
     <!-- 6. Datos estructurados (schema.org) — identidad de la entidad para
          buscadores y motores generativos. -->

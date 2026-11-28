@@ -136,6 +136,15 @@ export type LocaleSchema = {
         openMenu: string;
         closeMenu: string;
     };
+    /**
+     * `<title>` y meta description de la home. Separados del hero a propósito:
+     * el H1 es el eslogan (marca) y el title es lo que se busca (SEO). El
+     * eslogan sigue viajando en `og:title`/`twitter:title` para redes.
+     */
+    homeMeta: {
+        title: string;
+        description: string;
+    };
     hero: {
         eyebrow: string;
         title: string;
@@ -246,6 +255,11 @@ export type LocaleSchema = {
         /** Título y descripción PROPIOS (nunca los del home: penaliza SEO). */
         metaTitle: string;
         metaDescription: string;
+        /**
+         * Lo que va en el `<title>` (con la palabra clave delante). `metaTitle`
+         * se queda corto a propósito porque también es la miga de pan visible.
+         */
+        seoTitle: string;
         eyebrow: string;
         title: string;
         lead: string;
@@ -396,6 +410,11 @@ export type LocaleSchema = {
         /** Título y descripción PROPIOS (nunca los del home: penaliza SEO). */
         metaTitle: string;
         metaDescription: string;
+        /**
+         * Lo que va en el `<title>` (con la palabra clave delante). `metaTitle`
+         * se queda corto a propósito porque también es la miga de pan visible.
+         */
+        seoTitle: string;
         eyebrow: string;
         title: string;
         /** Trozo del título que recibe el acento (gradiente de atardecer). */
