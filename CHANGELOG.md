@@ -961,3 +961,15 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 - `Layout` acepta `ogTitle` opcional para separar la tarjeta social del título del buscador; si no se pasa, se usa `title`.
 - El sitemap deja la opción `i18n` de `@astrojs/sitemap` y arma los grupos en `serialize`: es la única forma de que el `hreflang` sea `es-CO` y lleve `x-default`, igual que el `<head>`.
 - Sin `lastmod` a propósito: la integración solo sabe poner la fecha del build en todas las URL, y una fecha que cambia en cada despliegue enseña a Google a ignorarla.
+
+## [1.0.5] - 2026-11-28
+
+### Añadido
+
+- **Enlace para saltar al contenido.** Quien navega con teclado tenía que recorrer los menús en cada página antes de llegar a lo que vino a leer. Ahora el primer Tab muestra «Saltar al contenido» (EN: «Skip to content») y Enter lleva directo al `<main>`. Fuera del foco no se ve: con ratón o en el móvil la página es la misma de siempre. Cuando aparece, es una placa nocturna con voz mono y el filo del atardecer, que baja desde el borde superior; con movimiento reducido aparece sin desplazarse.
+
+### Técnico
+
+- Componente `global/SkipLink/` (`SkipLink.astro` + `SkipLink.css`), montado como primer hijo del `<body>` en el `Layout`. Se esconde con `transform`/`opacity`, no con `display:none`, para no sacarlo del árbol de accesibilidad.
+- Las seis vistas con `<main>` (Home, Servicios, Proyectos, plantillas, documentos legales y 404) llevan `id="main"`.
+- Texto en `nav.skipToContent` de los dos locales.

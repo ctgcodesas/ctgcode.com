@@ -135,6 +135,8 @@ export type LocaleSchema = {
         cta: string;
         openMenu: string;
         closeMenu: string;
+        /** Enlace de salto al contenido (primer Tab de la página). */
+        skipToContent: string;
     };
     /**
      * `<title>` y meta description de la home. Separados del hero a propósito:

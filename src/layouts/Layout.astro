@@ -4,6 +4,7 @@ import { locales, localizedPath, pageSlug } from '../data/i18n';
 import { legalDataPending } from '../data/legal';
 import { buildSchema } from '../data/schema';
 import CookieBanner from '../components/global/CookieBanner/CookieBanner.astro';
+import SkipLink from '../components/global/SkipLink/SkipLink.astro';
 // Las fuentes se cargan una sola vez desde el barrel global.css (wght.css).
 import '../styles/global.css';
 
@@ -349,6 +350,7 @@ const schema = buildSchema({
     </script>
   </head>
   <body>
+    <SkipLink lang={lang} />
     <slot />
     <CookieBanner lang={lang} />
   </body>

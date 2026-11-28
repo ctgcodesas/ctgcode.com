@@ -1,0 +1,22 @@
+---
+/**
+ * Enlace para saltar al contenido (WCAG 2.4.1). Es lo primero del <body>:
+ * quien navega con teclado lo encuentra con el primer Tab y se ahorra los
+ * menús. Fuera del foco no existe a la vista; con foco baja desde el borde
+ * superior como una etiqueta de rumbo.
+ */
+import { locales } from '../../../data/i18n';
+import './SkipLink.css';
+
+interface Props {
+  lang: keyof typeof locales;
+}
+
+const { lang } = Astro.props;
+const t = locales[lang].nav;
+---
+
+<a class="skip-link" href="#main">
+  <span class="skip-link-mark" aria-hidden="true">↓</span>
+  <span>{t.skipToContent}</span>
+</a>

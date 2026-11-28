@@ -13,6 +13,7 @@ const en: LocaleSchema = {
         cta: 'Start your project',
         openMenu: 'Open menu',
         closeMenu: 'Close menu',
+        skipToContent: 'Skip to content',
     },
     homeMeta: {
         title: 'Custom software development in Cartagena — CTG Code',

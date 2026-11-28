@@ -29,7 +29,7 @@ ctgcode.com/
 └── src/                 # Código fuente del sitio.
     ├── assets/          # Recursos del frontend (logo, íconos SVG).
     ├── components/      # Componentes CO-UBICADOS, agrupados por alcance:
-    │   ├── global/      #   transversales (Navbar, Footer, CookieBanner, LangNotice).
+    │   ├── global/      #   transversales (Navbar, Footer, CookieBanner, LangNotice, SkipLink).
     │   ├── sections/    #   secciones de página reutilizables (About…).
     │   ├── backdrop/    #   escenografía atmosférica de fondo (Starfield, Sun, Waves…).
     │   ├── pages/       #   composición de páginas completas (Home, NotFound…).

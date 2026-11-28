@@ -1,0 +1,48 @@
+/* Etiqueta de rumbo: placa nocturna con el filo del atardecer debajo, voz
+   mono. Escondida por encima del borde y SIN quitarla del árbol de
+   accesibilidad (nada de display:none): con foco desciende. Solo se anima
+   transform/opacity; con movimiento reducido aparece sin desplazarse. */
+.skip-link {
+  position: fixed;
+  top: var(--space-sm);
+  left: var(--space-gutter);
+  z-index: var(--z-toast);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-eyebrow);
+  background:
+    linear-gradient(var(--color-surface-raised), var(--color-surface-raised)) padding-box,
+    var(--gradient-sunset) border-box;
+  border: var(--border-thin) solid transparent;
+  border-bottom-width: var(--border-thick);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+  user-select: none;
+  opacity: 0;
+  transform: translateY(calc(-100% - var(--space-md)));
+  transition:
+    transform var(--dur-base) var(--ease-tide),
+    opacity var(--dur-fast) var(--ease-soft);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skip-link-mark {
+  color: var(--color-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: opacity var(--dur-fast) linear;
+  }
+}
