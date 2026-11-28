@@ -5,7 +5,10 @@
    =========================================================================== */
 
 /* Grid con breakout. El contenido vive en la columna "content" pero los hijos
-   pueden salirse a "wide" o "full" con las clases utilitarias. */
+   pueden salirse a "wide" o "full" con las clases utilitarias.
+   La columna de contenido descuenta también los 4 huecos (`--gap`) entre las
+   5 pistas: sin eso, en pantallas estrechas la rejilla medía 4 huecos más que
+   el viewport y el texto se cortaba por la derecha. */
 .u-grid {
   --gap: var(--space-gutter);
   display: grid;
@@ -18,7 +21,7 @@
     )
     [content-start] min(
       var(--container-content),
-      calc(100% - var(--content-padding) * 2)
+      calc(100% - var(--content-padding) * 2 - var(--gap) * 4)
     )
     [content-end]
     minmax(0, calc((var(--container-wide) - var(--container-content)) / 2))

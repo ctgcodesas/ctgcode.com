@@ -998,3 +998,14 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 
 - Utilidad `.u-touch-target` en `base.css`, activa solo con `(pointer: coarse) and (max-width: 47.99rem)`: un `::after` absoluto que se estira en vertical hasta `--target-min` (nuevo token, 24 px) con `inset-block: min(0px, calc((100% - var(--target-min)) / 2))`, así que se adapta a la altura de cada enlace y nunca encoge uno que ya cumple. La `position: relative` va en `:where()` para no pisar a los componentes ya posicionados (la marca del 404 es `absolute`).
 - Medido en el navegador a 375 px: ningún control de Inicio, Servicios, Proyectos, plantillas, documentos legales ni 404 queda por debajo de 24 px, y el borde ampliado responde al toque. Sin scroll horizontal nuevo.
+
+## [1.0.8] - 2026-11-28
+
+### Corregido
+
+- **El 404 se cortaba por la derecha en móvil y tablet.** El titular, el texto, las coordenadas y el «404» se salían del borde: 9 px a 375 px y casi 40 px a 768 px. No aparecía barra de scroll porque la escena recorta lo que sobra, así que el texto simplemente quedaba mutilado. Ahora todo cabe con el mismo margen a ambos lados; el inicio del texto no se mueve y en portátil y escritorio (1280 px en adelante) la página queda exactamente igual.
+
+### Técnico
+
+- La causa estaba en `.u-grid` (`layout.css`), que solo usa el 404: la columna de contenido se calculaba como `100% - 2 × --content-padding` sin descontar los 4 huecos (`column-gap: var(--gap)`) entre sus 5 pistas, así que en pantallas estrechas la rejilla medía `4 × --gap` más que el viewport. Ahora resta también `--gap * 4`. Donde manda `--container-content` (pantallas anchas) el `min()` no cambia de rama.
+- Medido en 360, 390, 768, 1280, 1366 y 1920 px: sin desborde ni scroll horizontal, y posiciones idénticas a las anteriores desde 1280.
