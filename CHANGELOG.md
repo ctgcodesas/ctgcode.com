@@ -1009,3 +1009,15 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 
 - La causa estaba en `.u-grid` (`layout.css`), que solo usa el 404: la columna de contenido se calculaba como `100% - 2 × --content-padding` sin descontar los 4 huecos (`column-gap: var(--gap)`) entre sus 5 pistas, así que en pantallas estrechas la rejilla medía `4 × --gap` más que el viewport. Ahora resta también `--gap * 4`. Donde manda `--container-content` (pantallas anchas) el `min()` no cambia de rama.
 - Medido en 360, 390, 768, 1280, 1366 y 1920 px: sin desborde ni scroll horizontal, y posiciones idénticas a las anteriores desde 1280.
+
+## [1.0.9] - 2026-11-28
+
+### Corregido
+
+- **`/plantillas/` y `/en/templates/` redirigen con un 301 de verdad.** Respondían 200 con una página de `meta refresh` hacia la sección de plantillas de la bitácora: funcionaba, pero el rastreador registraba primero una página casi vacía. En GitHub Pages no había otra opción; en Cloudflare Pages ahora mandan al visitante y al buscador directo a `/proyectos/#plantillas` (y `/en/projects/#templates`), con o sin barra final.
+- **La copia técnica del sitio en `ctgcode.pages.dev` pide no indexarse.** Cloudflare Pages sirve el sitio también en su dirección propia y en la de cada vista previa. Las canónicas ya apuntaban a ctgcode.com; ahora esas direcciones responden además con `X-Robots-Tag: noindex`, para que nunca compitan con el dominio.
+
+### Técnico
+
+- Nueva integración `pagesRedirects` en `astro.config.mjs`: al terminar el build escribe `dist/_redirects` a partir del mismo objeto `redirects` que usa Astro, así la regla sigue teniendo una sola fuente. Cada origen va con y sin barra final. La página con `meta refresh` se sigue generando como respaldo (vista previa local u otro hosting).
+- `public/_headers` gana dos reglas por host (`https://ctgcode.pages.dev/*` y `https://:deployment.ctgcode.pages.dev/*`).

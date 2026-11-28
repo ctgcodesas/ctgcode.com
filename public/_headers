@@ -10,3 +10,11 @@
   Cache-Control: public, max-age=31536000, immutable
 /en/:demo/_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# La dirección técnica del proyecto (y la de cada despliegue de vista previa)
+# sirve una copia exacta del sitio. Las canónicas ya apuntan a ctgcode.com;
+# esto además le dice al buscador que no indexe nada servido desde pages.dev.
+https://ctgcode.pages.dev/*
+  X-Robots-Tag: noindex
+https://:deployment.ctgcode.pages.dev/*
+  X-Robots-Tag: noindex

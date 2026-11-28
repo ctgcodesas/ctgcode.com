@@ -1,3 +1,4 @@
+import { writeFile } from "node:fs/promises";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { defaultLang, localizedPath, pageSlug } from "./src/data/i18n";
@@ -23,10 +24,12 @@ const LEGAL_URLS = new Set([
  * llevándolo a la sección de plantillas de la bitácora, que es donde vive el
  * índice real.
  *
- * En SSG, Astro emite una página con `meta refresh` y su canónica al destino
- * (GitHub Pages no sabe responder un 301). Google la trata como redirección y
- * consolida, así que para una ruta sin enlaces entrantes basta y sobra —y a
- * cambio la regla vive versionada aquí, no en un panel aparte.
+ * En SSG, Astro emite una página con `meta refresh` y su canónica al destino.
+ * En Cloudflare Pages manda además `dist/_redirects`, que la integración
+ * `pagesRedirects` escribe a partir de este MISMO objeto: el visitante y el
+ * rastreador reciben un 301 de verdad antes de llegar a esa página, y la regla
+ * sigue teniendo una sola fuente. La página con `meta refresh` queda de
+ * respaldo (vista previa local, cualquier otro hosting).
  *
  * Las anclas salen del `manifest` de cada idioma; no se escriben a mano.
  */
@@ -34,6 +37,30 @@ const templatesHubAnchor = (locale) =>
   locale.projectsPage.manifest.find((m) => m.href === "#plantillas")?.href ??
   locale.projectsPage.manifest.find((m) => m.href === "#templates")?.href ??
   "";
+
+const redirects = {
+  "/plantillas": `/${es.projects.indexSlug}/${templatesHubAnchor(es)}`,
+  "/en/templates": `/en/${en.projects.indexSlug}/${templatesHubAnchor(en)}`,
+};
+
+/**
+ * Escribe `redirects` como `_redirects` de Cloudflare Pages al terminar el
+ * build. Cada origen va con y sin barra final: Pages no los trata como la
+ * misma ruta y, sin la segunda línea, `/plantillas/` seguiría cayendo en la
+ * página con `meta refresh`.
+ */
+const pagesRedirects = () => ({
+  name: "pages-redirects",
+  hooks: {
+    "astro:build:done": async ({ dir }) => {
+      const lines = Object.entries(redirects).flatMap(([from, to]) => [
+        `${from} ${to} 301`,
+        `${from}/ ${to} 301`,
+      ]);
+      await writeFile(new URL("_redirects", dir), `${lines.join("\n")}\n`);
+    },
+  },
+});
 
 const siteUrl = "https://ctgcode.com";
 
@@ -84,13 +111,11 @@ for (const pageName of routePageNames) {
 export default defineConfig({
   output: "static",
 
-  redirects: {
-    "/plantillas": `/${es.projects.indexSlug}/${templatesHubAnchor(es)}`,
-    "/en/templates": `/en/${en.projects.indexSlug}/${templatesHubAnchor(en)}`,
-  },
+  redirects,
 
   site: "https://ctgcode.com",
   integrations: [
+    pagesRedirects(),
     sitemap({
       /* Sin la opción `i18n` de la integración: los grupos de idioma (con
          `es-CO` y x-default, igual que el <head>) los arma `serialize`. */
