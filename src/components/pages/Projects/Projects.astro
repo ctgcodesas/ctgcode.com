@@ -234,6 +234,7 @@ const [idShipped, idHelio, idTemplates, idAutomations] = ids;
                             <span class="pj-quote-source">
                               {project.testimonial.sourceUrl ? (
                                 <a
+                                  class="u-touch-target"
                                   href={project.testimonial.sourceUrl}
                                   target="_blank"
                                   rel="noopener noreferrer nofollow"
@@ -525,7 +526,7 @@ const [idShipped, idHelio, idTemplates, idAutomations] = ids;
                     </ul>
 
                     {href ? (
-                      <a class="bt-demo" href={href}>
+                      <a class="bt-demo u-touch-target" href={href}>
                         {L.detail}
                         <span class="bt-demo-arrow" aria-hidden="true">
                           →

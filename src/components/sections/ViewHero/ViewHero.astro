@@ -57,12 +57,12 @@ const post = mi >= 0 ? title.slice(mi + (titleMark as string).length) : "";
     >
       <ol class="hv-crumbs-list" role="list">
         <li class="hv-crumb">
-          <a class="hv-crumb-link" href={localizedPath(lang)}>{nav.home}</a>
+          <a class="hv-crumb-link u-touch-target" href={localizedPath(lang)}>{nav.home}</a>
         </li>
         {
           parent && (
             <li class="hv-crumb">
-              <a class="hv-crumb-link" href={parent.href}>
+              <a class="hv-crumb-link u-touch-target" href={parent.href}>
                 {parent.label}
               </a>
             </li>

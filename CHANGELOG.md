@@ -987,3 +987,14 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 - Build y despliegue quedan en un solo job: sin artefacto intermedio. IndexNow sigue corriendo después del despliegue.
 - Las demos se descargan de `ctgcodesas/`, la organización nueva; las rutas viejas solo funcionaban por la redirección de GitHub.
 - Nuevo `public/_headers` con las reglas de caché (`/_astro/*`, `/:demo/_astro/*`, `/en/:demo/_astro/*`).
+
+## [1.0.7] - 2026-11-28
+
+### Corregido
+
+- **Los enlaces pequeños se dejan pulsar con el dedo.** En el teléfono, siete enlaces en voz mono quedaban entre 16 y 20 px de alto, por debajo de los 24 px que pide WCAG 2.5.8: las migas de pan, «Ver servicios» del hero, «Ver todos los proyectos», la procedencia de la reseña, «Ver la plantilla» / «Ver demo» de la bitácora, «Ver la demo» de cada plantilla y la marca del 404. Ahora su área pulsable llega a 24 px. No se ven distintos: el área extra es invisible y no empuja nada; en escritorio y con ratón no cambia nada.
+
+### Técnico
+
+- Utilidad `.u-touch-target` en `base.css`, activa solo con `(pointer: coarse) and (max-width: 47.99rem)`: un `::after` absoluto que se estira en vertical hasta `--target-min` (nuevo token, 24 px) con `inset-block: min(0px, calc((100% - var(--target-min)) / 2))`, así que se adapta a la altura de cada enlace y nunca encoge uno que ya cumple. La `position: relative` va en `:where()` para no pisar a los componentes ya posicionados (la marca del 404 es `absolute`).
+- Medido en el navegador a 375 px: ningún control de Inicio, Servicios, Proyectos, plantillas, documentos legales ni 404 queda por debajo de 24 px, y el borde ampliado responde al toque. Sin scroll horizontal nuevo.

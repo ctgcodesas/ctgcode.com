@@ -159,3 +159,24 @@ pre code {
     scrollbar-color: var(--palette-coral) var(--color-surface-sunk);
   }
 }
+
+/* ---------------------------------------------------------------------------
+   ZONA TÁCTIL — enlaces pequeños (voz mono, migas) que en un teléfono quedan
+   por debajo de los 24 px que pide WCAG 2.5.8. Solo con dedo y en pantalla
+   de móvil: un ::after invisible estira el área pulsable en vertical hasta
+   --target-min, sin padding ni margen, así que nada se mueve ni cambia de
+   aspecto. `:where()` deja la `position` sin especificidad para que gane la
+   del componente si ya está posicionado (la marca del 404 es absolute).
+   ------------------------------------------------------------------------- */
+@media (pointer: coarse) and (max-width: 47.99rem) {
+  :where(.u-touch-target) {
+    position: relative;
+  }
+
+  .u-touch-target::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block: min(0px, calc((100% - var(--target-min)) / 2));
+  }
+}

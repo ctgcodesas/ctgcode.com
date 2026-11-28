@@ -248,6 +248,9 @@
   --border-thin: 1px;
   --border-thick: 2px;
 
+  /* Área táctil mínima (WCAG 2.5.8): la usa .u-touch-target en móvil. */
+  --target-min: 24px;
+
   --shadow-sm: 0 2px 8px rgba(7, 4, 18, 0.4);
   --shadow-md: 0 12px 28px rgba(7, 4, 18, 0.45);
   --shadow-lg: 0 24px 60px rgba(7, 4, 18, 0.55);
