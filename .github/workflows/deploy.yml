@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy to Cloudflare Pages
 
 on:
   push:
@@ -9,16 +9,18 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: "deploy"
   cancel-in-progress: false
 
 jobs:
+  # Se compila aquí y no en el build de Cloudflare: `prebuild` abre Chromium
+  # (Puppeteer) para las imágenes OG y necesita las librerías del sistema que
+  # se instalan abajo, y el sitio se ensambla con las 12 salidas de las demos.
+  # Cloudflare solo recibe `dist/` ya terminado (proyecto de Pages sin Git).
   build:
-    name: Build
+    name: Build & Deploy
     runs-on: ubuntu-latest
     steps:
       - name: Checkout main repository
@@ -46,7 +48,7 @@ jobs:
       - name: Checkout plantilla-negocio-local
         uses: actions/checkout@v4
         with:
-          repository: ctgcode-com/plantilla-negocio-local
+          repository: ctgcodesas/plantilla-negocio-local
           path: templates/plantilla-negocio-local
           token: ${{ secrets.PORTFOLIO_TRIGGER_TOKEN || github.token }}
 
@@ -64,7 +66,7 @@ jobs:
       - name: Checkout plantilla-servicios-profesionales
         uses: actions/checkout@v4
         with:
-          repository: ctgcode-com/plantilla-servicios-profesionales
+          repository: ctgcodesas/plantilla-servicios-profesionales
           path: templates/plantilla-servicios-profesionales
           token: ${{ secrets.PORTFOLIO_TRIGGER_TOKEN || github.token }}
 
@@ -82,7 +84,7 @@ jobs:
       - name: Checkout plantilla-producto-startup
         uses: actions/checkout@v4
         with:
-          repository: ctgcode-com/plantilla-producto-startup
+          repository: ctgcodesas/plantilla-producto-startup
           path: templates/plantilla-producto-startup
           token: ${{ secrets.PORTFOLIO_TRIGGER_TOKEN || github.token }}
 
@@ -105,7 +107,7 @@ jobs:
       - name: Checkout control-acceso-smart
         uses: actions/checkout@v4
         with:
-          repository: ctgcode-com/control-acceso-smart
+          repository: ctgcodesas/control-acceso-smart
           path: automations/control-acceso-smart
           token: ${{ secrets.PORTFOLIO_TRIGGER_TOKEN || github.token }}
 
@@ -123,7 +125,7 @@ jobs:
       - name: Checkout gestion-reservas-clases
         uses: actions/checkout@v4
         with:
-          repository: ctgcode-com/gestion-reservas-clases
+          repository: ctgcodesas/gestion-reservas-clases
           path: automations/gestion-reservas-clases
           token: ${{ secrets.PORTFOLIO_TRIGGER_TOKEN || github.token }}
 
@@ -141,7 +143,7 @@ jobs:
       - name: Checkout alertas-facturacion-recurrente
         uses: actions/checkout@v4
         with:
-          repository: ctgcode-com/alertas-facturacion-recurrente
+          repository: ctgcodesas/alertas-facturacion-recurrente
           path: automations/alertas-facturacion-recurrente
           token: ${{ secrets.PORTFOLIO_TRIGGER_TOKEN || github.token }}
 
@@ -156,21 +158,14 @@ jobs:
           cp -r dist ../../dist/en/automation-billing-alerts
           cd ../..
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      # `--commit-dirty`: los checkouts de las demos quedan sin trackear dentro
+      # del repo y wrangler, sin esto, avisa de un árbol "sucio".
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
         with:
-          path: ./dist
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=ctgcode --branch=main --commit-dirty=true
 
   # Avisa a los motores de búsqueda (Bing, Yandex y demás vía IndexNow) de que
   # el sitio se ha actualizado, para que recrawleen sin esperar. Complementa a
@@ -178,7 +173,7 @@ jobs:
   # si el sitemap aún no propaga o IndexNow falla, solo deja un aviso.
   indexnow:
     name: Notify IndexNow
-    needs: deploy
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Submit sitemap URLs to IndexNow

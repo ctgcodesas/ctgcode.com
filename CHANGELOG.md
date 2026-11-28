@@ -973,3 +973,17 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 - Componente `global/SkipLink/` (`SkipLink.astro` + `SkipLink.css`), montado como primer hijo del `<body>` en el `Layout`. Se esconde con `transform`/`opacity`, no con `display:none`, para no sacarlo del árbol de accesibilidad.
 - Las seis vistas con `<main>` (Home, Servicios, Proyectos, plantillas, documentos legales y 404) llevan `id="main"`.
 - Texto en `nav.skipToContent` de los dos locales.
+
+## [1.0.6] - 2026-11-28
+
+### Cambiado
+
+- **El sitio se sirve desde Cloudflare Pages, no desde GitHub Pages.** Hasta ahora Cloudflare solo hacía de proxy delante de GitHub Pages y no guardaba el HTML en caché (`CF-Cache-Status: DYNAMIC`): cada visita viajaba hasta GitHub y el primer byte tardaba lo que tardaba ese viaje. Ahora el sitio vive en la red de Cloudflare y se entrega desde el nodo más cercano. Por fuera no cambia nada: mismas URL, mismas páginas, mismas demos.
+- **Los recursos con hash se quedan en caché un año.** El CSS, el JS y las fuentes de `/_astro/` (del sitio y de cada demo) llevan el hash de su contenido en el nombre; con `immutable`, el navegador que vuelve no pregunta si cambiaron. Cuando cambian, cambia su nombre y el HTML ya apunta al nuevo.
+
+### Técnico
+
+- El workflow sigue compilando en GitHub Actions —`prebuild` necesita Chromium con librerías del sistema que el build de Cloudflare no deja instalar, y el sitio se ensambla con las 12 salidas de las demos— y solo cambia el último paso: `wrangler pages deploy dist` (`cloudflare/wrangler-action@v3`) en lugar de `deploy-pages`. El proyecto de Pages se crea sin conexión a Git; requiere los secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`.
+- Build y despliegue quedan en un solo job: sin artefacto intermedio. IndexNow sigue corriendo después del despliegue.
+- Las demos se descargan de `ctgcodesas/`, la organización nueva; las rutas viejas solo funcionaban por la redirección de GitHub.
+- Nuevo `public/_headers` con las reglas de caché (`/_astro/*`, `/:demo/_astro/*`, `/en/:demo/_astro/*`).

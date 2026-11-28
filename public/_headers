@@ -1,0 +1,12 @@
+# Cabeceras de Cloudflare Pages (solo se lee el de la raíz de dist/).
+#
+# Los archivos de /_astro/ llevan un hash de su contenido en el nombre: si
+# cambian, cambia la URL. Por eso pueden quedarse un año en caché sin
+# revalidar — el HTML (que sí revalida) apunta siempre al nombre nuevo.
+# Las demos ensambladas en subcarpetas traen su propio /_astro/.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/:demo/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/en/:demo/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -22,7 +22,7 @@ El proyecto se organiza bajo una arquitectura estática y modular, con Astro com
 
 ```text
 ctgcode.com/
-├── .github/workflows/   # Automatización CI/CD (despliegue continuo).
+├── .github/workflows/   # CI/CD: compila sitio + demos y despliega en Cloudflare Pages.
 ├── .vscode/             # Configuración local de VS Code (extensiones, launch del server).
 ├── public/              # Estáticos servidos tal cual: favicons, robots.txt, imágenes OG.
 ├── scripts/             # Tooling de build en Node: generación de assets del prebuild (OG).
