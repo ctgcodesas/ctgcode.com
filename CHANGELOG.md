@@ -1021,3 +1021,15 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 
 - Nueva integración `pagesRedirects` en `astro.config.mjs`: al terminar el build escribe `dist/_redirects` a partir del mismo objeto `redirects` que usa Astro, así la regla sigue teniendo una sola fuente. Cada origen va con y sin barra final. La página con `meta refresh` se sigue generando como respaldo (vista previa local u otro hosting).
 - `public/_headers` gana dos reglas por host (`https://ctgcode.pages.dev/*` y `https://:deployment.ctgcode.pages.dev/*`).
+
+## [1.0.10] - 2026-12-01
+
+### Corregido
+
+- **La marca se lee «CTG Code» también en el texto de la página.** El nombre declarado en el título, en `og:site_name` y en los datos estructurados es «CTG Code», pero el logotipo de la barra se leía «CTGCode» y el de pie de página, «CTGCODE». Un buscador que cruza lo declarado con lo que hay escrito encontraba tres nombres distintos para la misma marca, una de las razones por las que Google puede preferir mostrar el dominio en vez del nombre del sitio. Ahora los dos logotipos llevan el nombre real, con su espacio; a la vista no cambia nada: siguen pegados y el del pie, en mayúsculas.
+
+### Técnico
+
+- El espacio va en su propio `<span>` con `font-size: 0` (`.brand-word-gap` en el Navbar, `.ft-wordmark-gap` en el Footer): existe en el texto —lo leen buscadores, lectores de pantalla y el portapapeles— pero no ocupa ancho.
+- La versalita del wordmark del pie pasa al CSS (`text-transform: uppercase`): el texto fuente es «CTG Code». Que lleve `aria-hidden` lo calla para lectores de pantalla, no para los buscadores.
+- El nombre accesible del enlace de la barra pasa a ser «CTG Code» y sigue saliendo del texto visible (WCAG 2.5.3).

@@ -73,13 +73,16 @@ const navItems = [
   <div class="header-bar">
     <div class="header-inner">
       {/* Sin `aria-label`: el nombre accesible sale del propio texto visible
-          («CTGCode»). Con la etiqueta puesta el nombre era «CTG Code», que no
-          contiene literalmente lo que se lee en pantalla, y el control por voz
-          no encontraba el enlace (WCAG 2.5.3, «Label in Name»). */}
+          (WCAG 2.5.3, «Label in Name»). El nombre de la marca es «CTG Code»,
+          con espacio, y ese espacio EXISTE en el texto —lo leen buscadores,
+          lectores de pantalla y el portapapeles—; solo se cierra a la vista
+          (`.brand-word-gap`), porque el logotipo se dibuja pegado. */}
       <a class="brand" href={home}>
         <span class="brand-logo" set:html={logo} aria-hidden="true" />
         <span class="brand-word"
-          >CTG<span class="brand-word-accent">Code</span></span
+          >CTG<span class="brand-word-gap">{" "}</span><span
+            class="brand-word-accent">Code</span
+          ></span
         >
       </a>
 

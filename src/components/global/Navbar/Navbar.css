@@ -98,6 +98,12 @@
   color: var(--color-brand);
 }
 
+/* El espacio de «CTG Code» sigue en el texto, pero no ocupa ancho: el
+   logotipo se ve pegado y el nombre se lee completo. */
+.brand-word-gap {
+  font-size: 0;
+}
+
 /* ---- Nav principal (desktop) -------------------------------------------- */
 .primary-nav {
   display: none;

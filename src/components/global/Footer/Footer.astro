@@ -300,8 +300,13 @@ const legalItems = [
     <p>© {year} {legalEntity.legalName} · {t.footer.rights}</p>
   </div>
 
-  <!-- La marca, medio hundida, disolviéndose en el abismo -->
-  <span class="ft-wordmark text-sunset" aria-hidden="true">CTGCODE</span>
+  <!-- La marca, medio hundida, disolviéndose en el abismo. `aria-hidden` la
+       calla para lectores de pantalla, pero los buscadores SÍ leen el texto:
+       por eso se escribe el nombre real («CTG Code») y la versalita y el
+       espacio cerrado son solo cosa del CSS. -->
+  <span class="ft-wordmark text-sunset" aria-hidden="true"
+    >CTG<span class="ft-wordmark-gap">{" "}</span>Code</span
+  >
 </footer>
 
 <script>

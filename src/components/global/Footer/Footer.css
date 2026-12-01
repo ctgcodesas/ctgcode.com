@@ -362,12 +362,18 @@
   font-size: clamp(4rem, 20vw, 17rem);
   line-height: 1;
   letter-spacing: var(--tracking-tighter);
+  text-transform: uppercase;
   text-align: center;
   white-space: nowrap;
   opacity: 0.45;
   user-select: none;
   mask-image: linear-gradient(180deg, #000 18%, transparent 96%);
   -webkit-mask-image: linear-gradient(180deg, #000 18%, transparent 96%);
+}
+
+/* El espacio de «CTG Code» sigue en el texto, pero no ocupa ancho. */
+.ft-wordmark-gap {
+  font-size: 0;
 }
 
 /* ---- Utilidad para transiciones de estado del formulario ---- */
