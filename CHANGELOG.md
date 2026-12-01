@@ -1033,3 +1033,15 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 - El espacio va en su propio `<span>` con `font-size: 0` (`.brand-word-gap` en el Navbar, `.ft-wordmark-gap` en el Footer): existe en el texto —lo leen buscadores, lectores de pantalla y el portapapeles— pero no ocupa ancho.
 - La versalita del wordmark del pie pasa al CSS (`text-transform: uppercase`): el texto fuente es «CTG Code». Que lleve `aria-hidden` lo calla para lectores de pantalla, no para los buscadores.
 - El nombre accesible del enlace de la barra pasa a ser «CTG Code» y sigue saliendo del texto visible (WCAG 2.5.3).
+
+## [1.0.11] - 2026-12-01
+
+### Cambiado
+
+- **La marca vuelve a ir delante en el título de la home.** «CTG Code — Desarrollo de software a la medida en Cartagena» (EN: «CTG Code — Custom software development in Cartagena»). Google toma el `<title>` de la home como una de las señales del nombre del sitio, y con la marca al final se leía como coletilla. Se conservan las palabras clave; las páginas internas siguen con la marca al final.
+- **El sitio declara su razón social como nombre alternativo.** El nodo `WebSite` de los datos estructurados añade `alternateName: "CTG Code SAS"`: si Google no se decide por «CTG Code», tiene un respaldo que sigue siendo la marca y no el dominio.
+
+### Técnico
+
+- `alternateName` sale de `legalEntity.legalName` (`legal.ts`), la misma fuente que ya usa `Organization.legalName`: no hay una segunda copia que pueda divergir.
+- El comentario de `homeMeta` en `i18n.ts` documenta por qué la home, a diferencia del resto, lleva la marca delante.

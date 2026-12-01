@@ -16,7 +16,7 @@ const es: LocaleSchema = {
         skipToContent: 'Saltar al contenido',
     },
     homeMeta: {
-        title: 'Desarrollo de software a la medida en Cartagena — CTG Code',
+        title: 'CTG Code — Desarrollo de software a la medida en Cartagena',
         description:
             'Estudio de software en Cartagena de Indias: desarrollo a la medida, sitios web de alto rendimiento y automatizaciones, con precio cerrado y entrega por hitos.',
     },

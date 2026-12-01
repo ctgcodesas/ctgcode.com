@@ -149,6 +149,9 @@ function website(lang: keyof typeof locales) {
     '@id': SITE_ID,
     url: `${siteConfig.url}/`,
     name: siteConfig.name,
+    // Respaldo que Google acepta si no se decide por `name`: mejor que caiga
+    // en la razón social que en el dominio desnudo.
+    alternateName: legalEntity.legalName,
     description: locales[lang].hero.description,
     inLanguage: lang === 'es' ? 'es-CO' : 'en',
     publisher: { '@id': ORG_ID },

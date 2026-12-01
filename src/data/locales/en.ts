@@ -16,7 +16,7 @@ const en: LocaleSchema = {
         skipToContent: 'Skip to content',
     },
     homeMeta: {
-        title: 'Custom software development in Cartagena — CTG Code',
+        title: 'CTG Code — Custom software development in Cartagena',
         description:
             'Software studio in Cartagena de Indias, Colombia: custom software, high-performance websites and automation, with fixed pricing and milestone-based delivery.',
     },

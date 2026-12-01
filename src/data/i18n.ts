@@ -142,6 +142,10 @@ export type LocaleSchema = {
      * `<title>` y meta description de la home. Separados del hero a propósito:
      * el H1 es el eslogan (marca) y el title es lo que se busca (SEO). El
      * eslogan sigue viajando en `og:title`/`twitter:title` para redes.
+     *
+     * En la home, a diferencia de las páginas internas, la marca va DELANTE:
+     * Google toma el `<title>` de la home como señal del nombre del sitio, y
+     * una marca al final se lee como coletilla.
      */
     homeMeta: {
         title: string;
