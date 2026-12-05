@@ -1,6 +1,6 @@
 import { siteConfig } from './site';
 import { legalEntity } from './legal';
-import { locales, localizedPath, pageSlug } from './i18n';
+import { defaultLang, locales, localizedPath, pageSlug } from './i18n';
 
 /**
  * Datos estructurados (JSON-LD, schema.org).
@@ -142,16 +142,23 @@ function organization(lang: keyof typeof locales) {
   };
 }
 
-/** El sitio: de aquí sale el NOMBRE que Google muestra sobre el resultado. */
+/**
+ * El sitio: de aquí sale el NOMBRE que Google muestra sobre el resultado.
+ *
+ * Google recomienda declarar el nodo `WebSite` únicamente en la página de
+ * inicio raíz del dominio (`/`), no en páginas internas ni subdirectorios
+ * (`/en/`). El resto de páginas siguen vinculadas mediante `isPartOf`.
+ */
 function website(lang: keyof typeof locales) {
   return {
     '@type': 'WebSite',
     '@id': SITE_ID,
     url: `${siteConfig.url}/`,
     name: siteConfig.name,
-    // Respaldo que Google acepta si no se decide por `name`: mejor que caiga
-    // en la razón social que en el dominio desnudo.
-    alternateName: legalEntity.legalName,
+    // En orden de preferencia si Google no usa `name`: variante compacta de
+    // la marca y el dominio en minúsculas (como exige la guía de Google),
+    // evitando sufijos societarios («SAS») que Google suele descartar.
+    alternateName: ['CTGCode', 'ctgcode.com'],
     description: locales[lang].hero.description,
     inLanguage: lang === 'es' ? 'es-CO' : 'en',
     publisher: { '@id': ORG_ID },
@@ -443,9 +450,11 @@ export function buildSchema({
 
   if (crumbs) page.breadcrumb = { '@id': crumbs['@id'] };
 
+  const isRootHome = pageName === 'home' && lang === defaultLang;
+
   const graph: unknown[] = [
     organization(lang),
-    website(lang),
+    ...(isRootHome ? [website(lang)] : []),
     siteNavigation(lang),
     page,
   ];

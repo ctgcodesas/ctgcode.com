@@ -1045,3 +1045,15 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 
 - `alternateName` sale de `legalEntity.legalName` (`legal.ts`), la misma fuente que ya usa `Organization.legalName`: no hay una segunda copia que pueda divergir.
 - El comentario de `homeMeta` en `i18n.ts` documenta por qué la home, a diferencia del resto, lleva la marca delante.
+
+## [1.0.12] - 2026-12-04
+
+### Corregido
+
+- **El nodo `WebSite` del JSON-LD solo se emite en la portada raíz (`/`).** Google exige colocar los datos estructurados `WebSite` únicamente en la home del dominio, y declararlo también en `/en/` generaba dos definiciones distintas (`inLanguage` y `description` en inglés vs español) para el mismo `@id` y `url`. Las páginas internas y `/en/` siguen vinculadas al sitio mediante `isPartOf`.
+- **Nombres alternativos limpios en `WebSite.alternateName`.** Se reemplaza `"CTG Code SAS"` por `["CTGCode", "ctgcode.com"]` en orden de preferencia tras `CTG Code`, evitando sufijos societarios que Google suele descartar como nombre de sitio.
+
+### Técnico
+
+- `buildSchema` en `src/data/schema.ts` evalúa `pageName === 'home' && lang === defaultLang` antes de incluir `website(lang)` en `@graph`; la referencia `isPartOf: { '@id': SITE_ID }` en cada `WebPage` no cambia.
+- `Organization.legalName` conserva `"CTG Code SAS"` como dato societario de la entidad.
