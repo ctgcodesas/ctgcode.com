@@ -19,20 +19,24 @@ import {
   locales,
   languages,
   localizedPath,
+  pageSlug,
   type LocaleSchema,
 } from "../../../data/i18n";
 import { siteConfig } from "../../../data/site";
 import { legalEntity } from "../../../data/legal";
 import CTA from "../../ui/CTA/CTA.astro";
 import ConsentCheck from "../../ui/ConsentCheck/ConsentCheck.astro";
+import MeetFab from "../MeetFab/MeetFab.astro";
 import NightSand from "../../backdrop/NightSand/NightSand.astro";
 import "./Footer.css";
 
 interface Props {
   lang: keyof typeof locales;
+  /** Identificador estable de la página (el mismo que recibe la Navbar). */
+  pageName: string;
 }
 
-const { lang } = Astro.props;
+const { lang, pageName } = Astro.props;
 const t: LocaleSchema = locales[lang];
 const whatsappNumber = siteConfig.whatsapp[lang];
 
@@ -44,9 +48,10 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
 const home = localizedPath(lang);
 const year = new Date().getFullYear();
 
-// La sonda: continúa la numeración de la navbar (01…03) con el idioma (04).
-// Mismo orden que la barra: Proyectos antes que Servicios. El contacto no lleva
-// enlace propio —el CTA y el formulario de este footer lo cubren—.
+// La sonda: continúa la numeración de la navbar (01…03) con la agenda (04) y
+// el idioma (05). Mismo orden que la barra: Proyectos antes que Servicios. El
+// contacto no lleva enlace propio —el CTA y el formulario de este footer lo
+// cubren—.
 const navItems = [
   { index: "01", label: t.nav.home, href: home },
   {
@@ -59,7 +64,15 @@ const navItems = [
     label: t.nav.services,
     href: localizedPath(lang, t.services.indexSlug),
   },
+  {
+    index: "04",
+    label: t.nav.agenda,
+    href: localizedPath(lang, t.agenda.slug),
+  },
 ];
+
+// El idioma lleva a ESTA misma página en la otra lengua, no a la portada.
+const altPath = localizedPath(otherLang, pageSlug(otherLang, pageName));
 
 // Canales de atención. Estos mismos perfiles se declaran como `sameAs` en el
 // JSON-LD (src/data/schema.ts): si cambia uno, hay que cambiar el otro.
@@ -245,11 +258,11 @@ const legalItems = [
           <li>
             <a
               class="ft-link"
-              href={localizedPath(otherLang)}
+              href={altPath}
               hreflang={otherLang}
               lang={otherLang}
             >
-              <span class="ft-index" aria-hidden="true">04</span>
+              <span class="ft-index" aria-hidden="true">05</span>
               {languages[otherLang]}
             </a>
           </li>
@@ -317,6 +330,10 @@ const legalItems = [
     >CTG<span class="ft-wordmark-gap">{" "}</span>Code</span
   >
 </footer>
+
+{/* El acceso flotante a la agenda, en todas las páginas menos la propia
+    agenda. En Inicio nace del botón del hero; en las demás vive en la esquina. */}
+{pageName !== "agenda" && <MeetFab lang={lang} />}
 
 <script>
   const surface = document.querySelector<HTMLButtonElement>(

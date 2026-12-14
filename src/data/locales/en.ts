@@ -9,6 +9,7 @@ const en: LocaleSchema = {
         home: 'Home',
         services: 'Services',
         projects: 'Projects',
+        agenda: 'Book a call',
         contact: 'Contact',
         cta: 'Start your project',
         openMenu: 'Open menu',

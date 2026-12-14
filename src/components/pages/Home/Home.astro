@@ -69,7 +69,7 @@ const ogTitle = `CTG Code — ${t.hero.title}`;
           <CTA href="#contact">{t.nav.cta}</CTA>
           <!-- La agenda: una videollamada con hora fija, para quien prefiere
                hablar a escribir. El cronómetro anuncia lo que hay al otro lado. -->
-          <a class="hhero-meet" href={localizedPath(lang, t.agenda.slug)} draggable="false">
+          <a class="hhero-meet" href={localizedPath(lang, t.agenda.slug)} draggable="false" data-meet-anchor>
             <svg class="hhero-meet-dial" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="9.5" />
               <path class="hhero-meet-hands" d="M12 6.5V12l3.5 2" />
@@ -94,7 +94,7 @@ const ogTitle = `CTG Code — ${t.hero.title}`;
     <Services lang={lang} />
   </main>
 
-  <Footer lang={lang} />
+  <Footer lang={lang} pageName="home" />
 
   <LangNotice lang={lang} pageName="home" />
 </Layout>

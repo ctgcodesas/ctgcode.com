@@ -1125,3 +1125,22 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 ### Cambiado
 
 - El campo «Motivo» de la agenda deja de poder redimensionarse (sin el tirador de la esquina), igual que el textarea del formulario de contacto: la bitácora conserva su composición.
+
+## [1.2.0] - 2026-12-14
+
+### Añadido
+
+- **Acceso flotante a la agenda** (`components/global/MeetFab/`), en todas las páginas salvo la propia agenda:
+  - En **Inicio** nace del botón «Agendar videollamada» del hero: cuando este queda bajo la navbar, el flotante aparece sobre él, desplegado, y viaja a la esquina inferior derecha plegándose hasta quedar en el cronómetro. Al volver arriba hace el viaje inverso persiguiendo la posición real del botón y se lo devuelve con un relevo cruzado.
+  - En el **resto de páginas** no hay un lugar «original» del botón: vive directamente en la esquina, plegado.
+  - Plegado muestra el cronómetro con un pulso de faro; al pasar o enfocar despliega la etiqueta y las agujas giran. Con movimiento reducido no vuela ni late: aparece y desaparece en su sitio.
+- La agenda entra en la lista de navegación del footer (04 · Agenda / Book a call); el idioma pasa a ser el 05.
+
+### Corregido
+
+- El enlace de idioma del footer llevaba siempre a la portada del otro idioma; ahora lleva a la misma página traducida, como la navbar y el aviso de idioma.
+
+### Técnico
+
+- El vuelo se anima con `requestAnimationFrame` (el destino de la vuelta se mueve con el scroll) y una red de seguridad lo cierra en su destino si el navegador congela los fotogramas. Oculto, el flotante es `inert`: fuera del teclado y del lector de pantalla.
+- El `Footer` recibe `pageName` (como la Navbar) para el enlace de idioma y para no montar el flotante en la agenda.

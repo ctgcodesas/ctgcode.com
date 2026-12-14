@@ -131,6 +131,8 @@ export type LocaleSchema = {
         home: string;
         services: string;
         projects: string;
+        /** Enlace a la agenda en la lista del footer. */
+        agenda: string;
         contact: string;
         cta: string;
         openMenu: string;

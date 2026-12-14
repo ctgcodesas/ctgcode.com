@@ -9,6 +9,7 @@ const es: LocaleSchema = {
         home: 'Inicio',
         services: 'Servicios',
         projects: 'Proyectos',
+        agenda: 'Agenda',
         contact: 'Contacto',
         cta: 'Cotiza tu proyecto',
         openMenu: 'Abrir menú',
