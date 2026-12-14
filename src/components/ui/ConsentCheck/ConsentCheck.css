@@ -1,0 +1,88 @@
+/* ConsentCheck — la casilla de autorización.
+   Un recuadro con filo cálido; marcado, se enciende con el gradiente del CTA
+   y la palomilla aparece con un pequeño golpe (escala), como un sello. */
+
+.consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: var(--space-2xs);
+  font-size: var(--text-xs);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.consent-box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  /* Centrada sobre la primera línea del texto. */
+  margin-top: calc((1lh - 1.125rem) / 2);
+  border: var(--border-thick) solid var(--color-border-warm);
+  border-radius: var(--radius-xs);
+  background: var(--color-surface);
+  transition:
+    border-color var(--dur-fast) var(--ease-soft),
+    background var(--dur-fast) var(--ease-soft);
+}
+
+/* El input real: invisible pero del tamaño de la caja, para que el clic, el
+   foco y el globo de «marca esta casilla» del navegador caigan en su sitio. */
+.consent-input {
+  position: absolute;
+  inset: calc(var(--border-thick) * -1);
+  width: calc(100% + var(--border-thick) * 2);
+  height: calc(100% + var(--border-thick) * 2);
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.consent-mark {
+  width: 0.8rem;
+  height: 0.8rem;
+  color: var(--palette-night);
+  opacity: 0;
+  transform: scale(0.4) rotate(-12deg);
+  transition:
+    opacity var(--dur-fast) var(--ease-soft),
+    transform var(--dur-base) var(--ease-expo);
+}
+
+.consent:hover .consent-box {
+  border-color: var(--color-focus);
+}
+
+.consent-box:has(.consent-input:checked) {
+  border-color: transparent;
+  background: var(--gradient-cta);
+}
+
+.consent-input:checked + .consent-mark {
+  opacity: 1;
+  transform: none;
+}
+
+/* El foco se dibuja en la caja, no en el input invisible. */
+.consent-input:focus-visible {
+  outline: none;
+}
+
+.consent-box:has(.consent-input:focus-visible) {
+  outline: var(--border-thick) solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.consent-text a {
+  color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consent-mark {
+    transform: none;
+  }
+}

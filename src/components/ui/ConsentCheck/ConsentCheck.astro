@@ -1,0 +1,38 @@
+---
+/**
+ * ConsentCheck — la casilla de autorización de datos (Ley 1581 / RGPD).
+ *
+ * Obligatoria (`required`): el navegador no deja enviar el formulario sin ella,
+ * así que la autorización es previa y expresa. El texto llega de los locales
+ * con un `{privacy}` que aquí se convierte en el enlace a la política.
+ *
+ * El input nativo sigue ahí —invisible y del mismo tamaño que la marca— para
+ * conservar teclado, foco, lector de pantalla y el aviso de validación del
+ * navegador; lo que se ve es la marca: un recuadro que, al marcarse, se
+ * enciende con el fuego del horizonte.
+ */
+import "./ConsentCheck.css";
+
+interface Props {
+  /** Texto con `{privacy}` donde va el enlace. */
+  text: string;
+  linkText: string;
+  href: string;
+  name?: string;
+  class?: string;
+}
+
+const { text, linkText, href, name = "privacy_consent", class: className } = Astro.props;
+const [pre, post = ""] = text.split("{privacy}");
+---
+
+<label class:list={["consent", className]}>
+  <span class="consent-box">
+    <input class="consent-input" type="checkbox" name={name} value="true" required />
+    <svg class="consent-mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </span>
+  <span class="consent-text">{pre}<a href={href}>{linkText}</a>{post}</span>
+</label>

@@ -1087,3 +1087,20 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 - La causa era el tramado (_dithering_) que Chromium aplica a los degradados del atardecer: el Chromium de Linux del CI lo hace con el doble de ruido que en local, y el PNG comprime ese ruido fatal (las PNG versionadas pesaban ~290 KB; las publicadas, ~360 KB). El JPEG apenas lo nota.
 - `OGImageBuilder.generateImage` captura en JPEG calidad 90 (`OG_JPEG_QUALITY`) y **falla el build** si una tarjeta supera 300 KB (`OG_MAX_BYTES`), para que no vuelva a pasar en silencio.
 - `Layout.astro` construye `og:image` con `.jpg` y declara `og:image:type` `image/jpeg`; `fallbackOgImage` apunta a `/images/og/es/home.jpg`.
+
+## [1.1.2] - 2026-12-14
+
+### Cambiado
+
+- **Política de privacidad** reescrita para cubrir la agenda y la normativa europea: además de la Ley 1581 de 2012, ahora aplica el RGPD a quien está en la UE/EEE. Añade responsable y contacto, los datos de la agenda (nombre, correo, empresa, teléfono, motivo, idioma, zona horaria y hueco elegido) y su finalidad, la verificación antiabuso (IP con Cloudflare Turnstile, sin guardarla), la base legal de cada tratamiento, los destinatarios (Formspree, Google Calendar/Meet/Analytics/Ads, Cloudflare, Hostinger), las transferencias internacionales, los plazos de conservación (la reserva se borra del servidor 90 días después de la reunión), los derechos en Colombia y en la UE (con la SIC y la AEPD como autoridades), seguridad, menores y cambios.
+- **Términos y condiciones**: nueva sección «Agenda de videollamadas» (reunión gratuita y sin compromiso, datos veraces, horarios, cambios y cancelaciones, uso adecuado); Cloudflare entre los proveedores; la cláusula de jurisdicción deja a salvo los derechos imperativos de consumo del país de residencia.
+- Fecha de revisión de los documentos legales: diciembre de 2026.
+
+### Añadido
+
+- **Casilla de autorización obligatoria** (`ConsentCheck`, en `components/ui/`) en el formulario de la agenda y en el de contacto del footer: sin marcarla el navegador no deja enviar. En la agenda va acompañada de la primera capa informativa del RGPD (responsable, finalidad, destinatarios, derechos). Al marcarla, el recuadro se enciende con el gradiente del CTA y la palomilla entra con un golpe de escala.
+
+### Técnico
+
+- La agenda envía `privacy_consent: true` y la API guarda la constancia (fecha y versión de la política); Formspree recibe el mismo campo en el correo del formulario de contacto.
+- `ConsentCheck` conserva el `<input type="checkbox" required>` nativo, invisible y del tamaño de la marca, para mantener teclado, foco, lector de pantalla y el aviso de validación del navegador.

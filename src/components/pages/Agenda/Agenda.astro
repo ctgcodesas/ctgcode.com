@@ -21,6 +21,7 @@ import Layout from "../../../layouts/Layout.astro";
 import Navbar from "../../global/Navbar/Navbar.astro";
 import Footer from "../../global/Footer/Footer.astro";
 import LangNotice from "../../global/LangNotice/LangNotice.astro";
+import ConsentCheck from "../../ui/ConsentCheck/ConsentCheck.astro";
 import CTA from "../../ui/CTA/CTA.astro";
 import Seascape from "../../backdrop/Seascape/Seascape.astro";
 import ViewHero from "../../sections/ViewHero/ViewHero.astro";
@@ -35,7 +36,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = locales[lang].agenda;
 const privacyHref = localizedPath(lang, locales[lang].footer.privacySlug);
-const [consentPre, consentPost = ""] = t.form.consent.split("{privacy}");
 
 /* Lo que el script necesita: la API, la clave pública de Turnstile y los
    textos que se pintan en el cliente. Viaja como JSON (no como atributos). */
@@ -260,6 +260,12 @@ const clocks = [
 
                 <div class="agd-turnstile" data-turnstile></div>
 
+                <!-- Autorización previa, expresa e informada (Ley 1581 / RGPD):
+                     sin marcarla el navegador no deja enviar. Debajo, la
+                     primera capa informativa; la política es la segunda. -->
+                <ConsentCheck class="agd-consent" text={t.form.consent} linkText={t.form.privacyLink} href={privacyHref} />
+                <p class="agd-basic-info">{t.form.basicInfo}</p>
+
                 <p class="agd-error" role="alert" data-error hidden></p>
 
                 <div class="agd-actions">
@@ -268,9 +274,6 @@ const clocks = [
                   <span id="agd-submit-tip" class="agd-tip" role="tooltip">{t.status.pickTime}</span>
                 </div>
 
-                <p class="agd-consent">
-                  {consentPre}<a href={privacyHref}>{t.form.privacyLink}</a>{consentPost}
-                </p>
               </form>
             </div>
 

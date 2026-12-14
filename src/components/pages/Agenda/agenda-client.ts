@@ -476,6 +476,7 @@ export function initAgenda(): void {
       timezone: state.tz,
       turnstile_token: state.token,
       website: value("website"),
+      privacy_consent: data.get("privacy_consent") === "true",
     };
 
     state.sending = true;

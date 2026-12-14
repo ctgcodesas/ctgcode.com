@@ -717,14 +717,15 @@
   display: none;
 }
 
-.agd-consent {
-  margin: 0;
-  font-size: var(--text-xs);
+/* La primera capa informativa (RGPD): letra pequeña de verdad, alineada con
+   el texto de la casilla y no con su recuadro. */
+.agd-basic-info {
+  margin: calc(var(--space-2xs) * -1) 0 0;
+  padding-left: calc(1.125rem + var(--space-2xs));
+  font-size: var(--text-2xs);
+  line-height: var(--leading-relaxed);
   color: var(--color-text-subtle);
-}
-
-.agd-consent a {
-  color: var(--color-text-muted);
+  max-width: var(--measure);
 }
 
 /* ---- Confirmación --------------------------------------------------------- */

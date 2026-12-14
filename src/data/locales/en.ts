@@ -1100,33 +1100,100 @@ const en: LocaleSchema = {
         privacy: {
             title: 'Privacy Policy',
             summary:
-                'How CTG Code collects, uses and protects your personal data under the data protection laws of the Republic of Colombia.',
-            intro: `This website, CTG Code, is operated by ${controller} (hereinafter, "CTG Code" or the "Data Controller"). We take your privacy and the protection of your personal data very seriously. This Privacy Policy describes how we collect, use, store, and protect your information in accordance with applicable data protection regulations.`,
+                'How CTG Code collects, uses and protects your personal data under Colombian Law 1581 of 2012 and, for people in the European Union, the General Data Protection Regulation (GDPR).',
+            intro: `This website, CTG Code, is operated by ${controller} (hereinafter, "CTG Code" or the "Data Controller"). We take your privacy and the protection of your personal data very seriously. This Privacy Policy describes what data we collect, why, on what legal basis, who we share it with, how long we keep it and how you can exercise your rights, in accordance with Law 1581 of 2012, Decree 1377 of 2013 and other regulations in force in the Republic of Colombia and, when you are in the European Union or the European Economic Area, with Regulation (EU) 2016/679 (GDPR).`,
             sections: [
                 {
-                    heading: 'Information We Collect and Its Purpose',
+                    heading: 'Data Controller',
                     items: [
                         {
-                            term: 'Contact Form Data',
-                            text: 'When filling out our form, we collect data such as your name, email address, and the details of your inquiry or project. The purpose of collecting this data is strictly commercial: to manage your request, contact you, and provide the quotes or service information you requested.',
+                            term: 'Identity',
+                            text: `${controller}.`,
                         },
                         {
-                            term: 'Browsing Data and Cookies',
-                            text: 'Through analytics tools, we gather anonymous information about your behavior on the site (pages visited, time spent, country of origin) solely to optimize user experience and measure campaign performance.',
+                            term: 'Contact',
+                            text: `For any matter concerning your personal data you can write to us at ${legalEntity.email}.`,
                         },
                     ],
                 },
                 {
-                    heading: 'Third-Party Service Providers and Data Transfer',
-                    body: 'To ensure a secure and high-standard experience, we work with established global platforms. Your data may be processed through:',
+                    heading: 'Information We Collect and Its Purpose',
+                    items: [
+                        {
+                            term: 'Contact Form',
+                            text: 'When you fill in the form in the footer, we collect your name, your email address and the details of the message or project you describe. We use them to handle your request, reply to you and send you the quotes or service information you ask for.',
+                        },
+                        {
+                            term: 'Video Call Scheduling',
+                            text: 'When you book a video call through our scheduling page, we collect your name and email address (required); your company, your phone or WhatsApp number and the reason for the meeting (optional); your preferred meeting language, your device’s time zone and the day, time and length you choose. We use them to create the meeting in our calendar, send you the invitation with the Google Meet link and the .ics file, prepare the meeting and contact you if it needs to be moved. Our team receives the same invitation so they can attend.',
+                        },
+                        {
+                            term: 'Abuse Prevention',
+                            text: 'To prevent automated or bulk bookings, when you submit a booking your IP address is used to verify with Cloudflare Turnstile that you are a person and to limit the number of attempts. We do not store it with your booking: it is only kept in memory for as long as that limit lasts.',
+                        },
+                        {
+                            term: 'Browsing Data and Cookies',
+                            text: 'Through analytics tools we collect information about how you use the site (pages visited, time spent, country of origin) solely to improve the user experience and measure the performance of our campaigns. This only happens if you agree to it (see "Consent and Cookies").',
+                        },
+                    ],
+                },
+                {
+                    heading: 'Legal Basis for Processing',
+                    items: [
+                        {
+                            term: 'Your Authorization or Consent',
+                            text: 'Before you submit the contact form or a booking, we ask you to tick a box by which you give us your prior, express and informed authorization to process your data for that purpose (article 9 of Law 1581 of 2012 and article 6(1)(a) GDPR). Without it we cannot handle the request. We keep a record of it. The same applies to analytics and advertising cookies, which are only enabled if you accept them.',
+                        },
+                        {
+                            term: 'Pre-contractual Steps',
+                            text: 'When you ask us for a quote or a meeting, processing your data is also necessary to handle that request before a possible contract (article 6(1)(b) GDPR).',
+                        },
+                        {
+                            term: 'Legitimate Interest',
+                            text: 'The abuse check described above is based on our legitimate interest in keeping the service secure and available (article 6(1)(f) GDPR).',
+                        },
+                    ],
+                },
+                {
+                    heading: 'Service Providers and Recipients of the Data',
+                    body: 'We do not sell your data or hand it over to third parties for their own purposes. To provide the service we work with established platforms that process it on our behalf:',
                     items: [
                         {
                             term: 'Formspree',
-                            text: 'Contact form data is securely transmitted through their platform for the sole purpose of delivering it to our business inbox.',
+                            text: 'Transmits the contact form data so that it reaches our support email inbox.',
                         },
                         {
-                            term: 'Google Analytics and Google Ads',
-                            text: 'Tools used under strict security parameters to measure web traffic and manage advertising.',
+                            term: 'Google (Calendar, Meet, Analytics and Ads)',
+                            text: 'Bookings are recorded as events in the company’s Google Calendar and the meeting takes place on Google Meet; the invitation is sent to you by Google. Analytics and Ads measure traffic and manage the site’s advertising, only with your consent.',
+                        },
+                        {
+                            term: 'Cloudflare',
+                            text: 'Serves this website and provides Turnstile, the abuse check used by the scheduling page.',
+                        },
+                        {
+                            term: 'Hostinger',
+                            text: 'Hosts our own server that runs the scheduling service and keeps the record of each booking.',
+                        },
+                    ],
+                },
+                {
+                    heading: 'International Transfers',
+                    body: 'CTG Code is based in Colombia and several of our providers (Google, Cloudflare, Formspree) process data in the United States or other countries. If you are in the European Union or the European Economic Area, sending us your data involves a transfer outside that territory: it takes place because it is necessary to handle the request you make and with your informed consent (article 49(1) GDPR) and, for our providers, under the EU-U.S. Data Privacy Framework for certified companies or the standard contractual clauses approved by the European Commission.',
+                },
+                {
+                    heading: 'Retention Period',
+                    items: [
+                        {
+                            term: 'Contact Form',
+                            text: 'We keep your message while we handle your request and, if we start a business relationship, for as long as it lasts.',
+                        },
+                        {
+                            term: 'Video Call Scheduling',
+                            text: 'The booking record on our server is deleted automatically 90 days after the meeting. The event in the company calendar and the related emails are kept as business history for as long as we have a relationship with you or until you ask us to delete them.',
+                        },
+                        {
+                            term: 'Legal Obligations',
+                            text: 'If we end up working together, we will keep what is required for the periods set by the applicable accounting, tax or commercial rules.',
                         },
                     ],
                 },
@@ -1136,7 +1203,32 @@ const en: LocaleSchema = {
                 },
                 {
                     heading: 'Your Rights',
-                    body: `As the owner of your personal data, you have the right to access, update, rectify, or request the deletion of your information from our databases at any time. To exercise these rights, or if you have any questions regarding this policy, you can contact the Data Controller directly by sending an email to: ${legalEntity.email}.`,
+                    items: [
+                        {
+                            term: 'Habeas Data (Colombia)',
+                            text: 'As the data subject you have the right to know, update and correct your data, request proof of the authorization you gave, be informed about how it is used, revoke the authorization or ask for the data to be deleted, and file complaints with the Superintendence of Industry and Commerce (SIC). We answer queries within 10 business days and claims within 15 business days.',
+                        },
+                        {
+                            term: 'GDPR (European Union)',
+                            text: 'If you are in the European Union or the European Economic Area, you can exercise your rights of access, rectification, erasure, objection, restriction of processing and portability, and withdraw your consent at any time without affecting the lawfulness of prior processing. We reply within one month. You can also lodge a complaint with the supervisory authority of your country (in Spain, the Agencia Española de Protección de Datos, aepd.es).',
+                        },
+                        {
+                            term: 'How to Exercise Them',
+                            text: `Write to us at ${legalEntity.email} stating which right you want to exercise and the email address you used to contact us or book. Cancelling a meeting does not delete your data by itself: ask us explicitly if you want it erased.`,
+                        },
+                    ],
+                },
+                {
+                    heading: 'Security',
+                    body: 'All communication with this website and with the scheduling service is encrypted (HTTPS). Access to the data is restricted to the CTG Code team and we apply reasonable technical measures to protect it against unauthorized access, loss or alteration.',
+                },
+                {
+                    heading: 'Minors',
+                    body: 'This website and its forms are aimed at adults and businesses. We do not knowingly collect data from minors; if we find that we have received it, we will delete it.',
+                },
+                {
+                    heading: 'Changes to this Policy',
+                    body: 'We may update this policy when our services or the regulations change. The date of the last update is shown in this document; if a change significantly affects how your data is used, we will let you know through the contact details you gave us.',
                 },
             ],
         },
@@ -1186,7 +1278,7 @@ const en: LocaleSchema = {
                     items: [
                         {
                             term: 'Commitment to Quality',
-                            text: 'We formally commit to building and deploying our solutions using established, reliable, and industry-standard global infrastructure providers (such as Google, GitHub, Formspree, Hostinger, among others) to minimize any service downtime or security risks.',
+                            text: 'We formally commit to building and deploying our solutions using established, reliable, and industry-standard global infrastructure providers (such as Google, GitHub, Formspree, Cloudflare, Hostinger, among others) to minimize any service downtime or security risks.',
                         },
                         {
                             term: 'Out-of-Control Failures',
@@ -1199,8 +1291,33 @@ const en: LocaleSchema = {
                     ],
                 },
                 {
+                    heading: 'Video Call Scheduling',
+                    items: [
+                        {
+                            term: 'Nature of the Meeting',
+                            text: 'Video calls booked through the scheduling page are free of charge and informational. Booking one does not create any contract or obligation for either party: any service we agree on afterwards will be formalized separately in writing.',
+                        },
+                        {
+                            term: 'Booking Details',
+                            text: 'You agree to provide truthful information and an email address you have access to, since that is where the invitation with the Google Meet link is sent. The processing of that data is governed by our Privacy Policy.',
+                        },
+                        {
+                            term: 'Time Slots',
+                            text: 'Slots are shown in the time zone detected by your device or chosen on the page. Showing a slot does not guarantee its availability until you receive the confirmation; if someone else books it first, we will ask you to choose another one.',
+                        },
+                        {
+                            term: 'Changes and Cancellations',
+                            text: 'You can cancel or ask to move the meeting from the Google Calendar invitation itself or by writing to us. CTG Code may reschedule or cancel a meeting for justified reasons, giving you as much notice as possible.',
+                        },
+                        {
+                            term: 'Acceptable Use',
+                            text: 'Automated or bulk bookings, bookings made with someone else’s details without their permission, and using the scheduling page to send unsolicited advertising are prohibited. To prevent this we apply abuse checks and reserve the right to reject or cancel bookings that breach these terms.',
+                        },
+                    ],
+                },
+                {
                     heading: 'Governing Law and Jurisdiction',
-                    body: 'These terms are governed by and construed in accordance with the laws of the Republic of Colombia. Any dispute, claim, or controversy arising out of the use of this website or the execution of our development services shall be subject to the exclusive jurisdiction of the courts of Cartagena, Colombia.',
+                    body: 'These terms are governed by and construed in accordance with the laws of the Republic of Colombia. Any dispute, claim, or controversy arising out of the use of this website or the execution of our development services shall be subject to the exclusive jurisdiction of the courts of Cartagena, Colombia. This is without prejudice to any rights granted to you by the mandatory consumer protection laws of your country of residence.',
                 },
             ],
         },
@@ -1262,8 +1379,10 @@ const en: LocaleSchema = {
             optional: 'optional',
             submit: 'Confirm video call',
             submitting: 'Setting the course…',
-            consent: 'We only use this data to prepare and hold the meeting. {privacy}.',
-            privacyLink: 'Privacy policy',
+            consent: 'I have read the {privacy} and authorize CTG Code to process my data to schedule and prepare this meeting.',
+            privacyLink: 'Privacy Policy',
+            basicInfo:
+                'Controller: CTG Code SAS (Colombia). Purpose: managing the meeting. Recipients: Google (Calendar and Meet) and our providers, with transfers outside the EU. Rights: access, rectification, erasure and the others listed in the policy, at contacto@ctgcode.com.',
         },
         errors: {
             slotTaken: 'Someone just booked that time. Pick another one: the list is up to date.',
@@ -1331,6 +1450,8 @@ const en: LocaleSchema = {
             direct: 'Rather message us?',
             whatsappAria: 'Message us on WhatsApp',
             whatsappMessage: 'Hi, CTG Code. I found you on your site and I would like to tell you about a project.',
+            consent: 'I have read the {privacy} and authorize CTG Code to process my data to reply to my request.',
+            privacyLink: 'Privacy Policy',
         },
         success: 'Course set!',
         messageSent: 'We have received your idea. We will get back to you as soon as possible.',

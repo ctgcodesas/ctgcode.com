@@ -36,8 +36,8 @@ export const legalEntity = {
 
   /** Fecha de última revisión de los documentos. */
   updated: {
-    es: 'Septiembre 2026',
-    en: 'September 2026',
+    es: 'Diciembre 2026',
+    en: 'December 2026',
   },
 } as const;
 

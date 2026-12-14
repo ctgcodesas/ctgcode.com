@@ -618,9 +618,11 @@ export type LocaleSchema = {
             optional: string;
             submit: string;
             submitting: string;
-            /** Nota de privacidad junto al envío; `{privacy}` es el enlace. */
+            /** Casilla de autorización obligatoria; `{privacy}` es el enlace. */
             consent: string;
             privacyLink: string;
+            /** Primera capa informativa (RGPD) bajo la casilla. */
+            basicInfo: string;
         };
         errors: {
             slotTaken: string;
@@ -690,6 +692,9 @@ export type LocaleSchema = {
             whatsappAria: string;
             /** Texto que llega prellenado en el chat. */
             whatsappMessage: string;
+            /** Casilla de autorización obligatoria; `{privacy}` es el enlace. */
+            consent: string;
+            privacyLink: string;
         };
         success: string;
         messageSent: string;

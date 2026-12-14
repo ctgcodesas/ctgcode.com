@@ -24,6 +24,7 @@ import {
 import { siteConfig } from "../../../data/site";
 import { legalEntity } from "../../../data/legal";
 import CTA from "../../ui/CTA/CTA.astro";
+import ConsentCheck from "../../ui/ConsentCheck/ConsentCheck.astro";
 import NightSand from "../../backdrop/NightSand/NightSand.astro";
 import "./Footer.css";
 
@@ -183,6 +184,14 @@ const legalItems = [
             placeholder={t.footer.form.messagePlaceholder}
             required></textarea>
         </label>
+
+        <!-- Autorización previa y expresa (Ley 1581 / RGPD): Formspree recibe
+             el campo `privacy_consent` y queda como constancia en el correo. -->
+        <ConsentCheck
+          text={t.footer.form.consent}
+          linkText={t.footer.form.privacyLink}
+          href={localizedPath(lang, t.footer.privacySlug)}
+        />
 
         <!-- La fila se lee de izquierda a derecha como una frase: el envío (con
              su pregunta al lado) y, al otro extremo, la salida para quien no

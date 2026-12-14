@@ -1100,33 +1100,100 @@ const es: LocaleSchema = {
         privacy: {
             title: 'Política de Privacidad',
             summary:
-                'Cómo CTG Code recopila, usa y protege tus datos personales conforme a la Ley 1581 de 2012 de la República de Colombia.',
-            intro: `El presente sitio web CTG Code es operado por ${responsable} (en adelante, «CTG Code» o el «Responsable»). Nos tomamos muy en serio la privacidad y la protección de tus datos personales. Esta Política de Privacidad describe cómo recopilamos, utilizamos, almacenamos y protegemos la información de acuerdo con la Ley 1581 de 2012 y demás normas vigentes en la República de Colombia.`,
+                'Cómo CTG Code recopila, usa y protege tus datos personales conforme a la Ley 1581 de 2012 de Colombia y, para quienes están en la Unión Europea, al Reglamento General de Protección de Datos (RGPD).',
+            intro: `El presente sitio web CTG Code es operado por ${responsable} (en adelante, «CTG Code» o el «Responsable»). Nos tomamos muy en serio la privacidad y la protección de tus datos personales. Esta Política de Privacidad describe qué datos recopilamos, para qué, con qué base legal, con quién los compartimos, cuánto tiempo los conservamos y cómo puedes ejercer tus derechos, de acuerdo con la Ley 1581 de 2012, el Decreto 1377 de 2013 y demás normas vigentes en la República de Colombia y, cuando te encuentres en la Unión Europea o el Espacio Económico Europeo, con el Reglamento (UE) 2016/679 (RGPD).`,
             sections: [
                 {
-                    heading: 'Información que Recopilamos y Finalidad',
+                    heading: 'Responsable del Tratamiento',
                     items: [
                         {
-                            term: 'Datos del Formulario de Contacto',
-                            text: 'Al diligenciar nuestro formulario, recopilamos datos como tu nombre, correo electrónico y los detalles del mensaje o proyecto que nos describes. La finalidad de estos datos es exclusivamente comercial: gestionar tu solicitud, ponernos en contacto contigo y enviarte las cotizaciones o información de servicios solicitada.',
+                            term: 'Identidad',
+                            text: `${responsable}.`,
                         },
                         {
-                            term: 'Datos de Navegación y Cookies',
-                            text: 'Mediante herramientas de analítica, recopilamos información anónima sobre tu comportamiento en el sitio (páginas visitadas, tiempo de permanencia, país de origen) con la única finalidad de optimizar la experiencia de usuario y medir el rendimiento de nuestras campañas.',
+                            term: 'Contacto',
+                            text: `Para cualquier asunto relacionado con tus datos personales puedes escribirnos a ${legalEntity.email}.`,
                         },
                     ],
                 },
                 {
-                    heading: 'Uso de Proveedores y Transferencia de Datos',
-                    body: 'Para garantizar un servicio seguro y de alto estándar, trabajamos con plataformas consolidadas. Tus datos pueden ser procesados a través de:',
+                    heading: 'Información que Recopilamos y Finalidad',
+                    items: [
+                        {
+                            term: 'Formulario de Contacto',
+                            text: 'Al diligenciar el formulario del pie de página recopilamos tu nombre, tu correo electrónico y los detalles del mensaje o proyecto que nos describes. Los usamos para gestionar tu solicitud, responderte y enviarte las cotizaciones o la información de servicios que nos pidas.',
+                        },
+                        {
+                            term: 'Agenda de Videollamadas',
+                            text: 'Al reservar una videollamada en nuestra agenda recopilamos tu nombre y tu correo electrónico (obligatorios); tu empresa, tu teléfono o WhatsApp y el motivo de la reunión (opcionales); el idioma en que prefieres la reunión, la zona horaria de tu dispositivo y el día, la hora y la duración que eliges. Los usamos para crear la reunión en nuestro calendario, enviarte la invitación con el enlace de Google Meet y el archivo .ics, prepararla y contactarte si hubiera que moverla. Nuestro equipo recibe la misma invitación para poder asistir.',
+                        },
+                        {
+                            term: 'Protección contra Abusos',
+                            text: 'Para impedir reservas automatizadas o masivas, al enviar la reserva tu dirección IP se usa para verificar con Cloudflare Turnstile que eres una persona y para limitar el número de intentos. No la guardamos junto a tu reserva: solo se mantiene en memoria el tiempo que dura esa limitación.',
+                        },
+                        {
+                            term: 'Datos de Navegación y Cookies',
+                            text: 'Mediante herramientas de analítica recopilamos información sobre tu comportamiento en el sitio (páginas visitadas, tiempo de permanencia, país de origen) con la única finalidad de optimizar la experiencia de usuario y medir el rendimiento de nuestras campañas. Solo ocurre si lo aceptas (ver «Consentimiento y Cookies»).',
+                        },
+                    ],
+                },
+                {
+                    heading: 'Base Legal del Tratamiento',
+                    items: [
+                        {
+                            term: 'Tu Autorización o Consentimiento',
+                            text: 'Antes de enviar el formulario de contacto o una reserva de la agenda te pedimos que marques una casilla con la que nos autorizas de forma previa, expresa e informada a tratar tus datos para esa finalidad (artículo 9 de la Ley 1581 de 2012 y artículo 6.1.a del RGPD). Sin esa autorización no podemos atender la solicitud. Guardamos constancia de ella. Lo mismo vale para las cookies de analítica y publicidad, que solo se activan si las aceptas.',
+                        },
+                        {
+                            term: 'Medidas Precontractuales',
+                            text: 'Cuando nos pides una cotización o una reunión, tratar tus datos es además necesario para atender esa petición antes de un posible contrato (artículo 6.1.b del RGPD).',
+                        },
+                        {
+                            term: 'Interés Legítimo',
+                            text: 'La verificación antiabuso descrita arriba se basa en nuestro interés legítimo en mantener el servicio seguro y disponible (artículo 6.1.f del RGPD).',
+                        },
+                    ],
+                },
+                {
+                    heading: 'Uso de Proveedores y Destinatarios de los Datos',
+                    body: 'No vendemos ni cedemos tus datos a terceros para sus propios fines. Para prestar el servicio trabajamos con plataformas consolidadas que los tratan por cuenta nuestra:',
                     items: [
                         {
                             term: 'Formspree',
-                            text: 'Los datos del formulario de contacto se transmiten de forma segura a través de su plataforma con el único fin de hacerlos llegar a nuestro correo electrónico de atención.',
+                            text: 'Transmite los datos del formulario de contacto para hacerlos llegar a nuestro correo electrónico de atención.',
                         },
                         {
-                            term: 'Google Analytics y Google Ads',
-                            text: 'Herramientas que utilizamos bajo estrictos parámetros de seguridad para medir el tráfico y gestionar la publicidad del sitio web.',
+                            term: 'Google (Calendar, Meet, Analytics y Ads)',
+                            text: 'Las reservas de la agenda se registran como eventos en el Google Calendar de la empresa y la reunión se celebra en Google Meet; la invitación te llega desde Google. Analytics y Ads miden el tráfico y gestionan la publicidad del sitio, solo con tu consentimiento.',
+                        },
+                        {
+                            term: 'Cloudflare',
+                            text: 'Sirve este sitio web y proporciona Turnstile, la verificación antiabuso de la agenda.',
+                        },
+                        {
+                            term: 'Hostinger',
+                            text: 'Aloja el servidor propio que gestiona la agenda y guarda el registro de cada reserva.',
+                        },
+                    ],
+                },
+                {
+                    heading: 'Transferencias Internacionales',
+                    body: 'CTG Code tiene su sede en Colombia y varios de nuestros proveedores (Google, Cloudflare, Formspree) tratan datos en los Estados Unidos u otros países. Si te encuentras en la Unión Europea o el Espacio Económico Europeo, enviarnos tus datos implica una transferencia fuera de ese territorio: se realiza porque es necesaria para atender la solicitud que tú mismo nos haces y con tu consentimiento informado (artículo 49.1 del RGPD), y en el caso de los proveedores, bajo el Marco de Privacidad de Datos UE-EE. UU. para las empresas adheridas o las cláusulas contractuales tipo aprobadas por la Comisión Europea.',
+                },
+                {
+                    heading: 'Plazo de Conservación',
+                    items: [
+                        {
+                            term: 'Formulario de Contacto',
+                            text: 'Conservamos tu mensaje mientras gestionamos tu solicitud y, si iniciamos una relación comercial, mientras esta dure.',
+                        },
+                        {
+                            term: 'Agenda de Videollamadas',
+                            text: 'El registro de la reserva en nuestro servidor se borra automáticamente 90 días después de la reunión. El evento en el calendario de la empresa y los correos asociados se conservan como historial comercial mientras exista una relación contigo o hasta que pidas su supresión.',
+                        },
+                        {
+                            term: 'Obligaciones Legales',
+                            text: 'Si llegamos a contratar, conservaremos lo necesario durante los plazos que exijan las normas contables, tributarias o comerciales aplicables.',
                         },
                     ],
                 },
@@ -1135,8 +1202,33 @@ const es: LocaleSchema = {
                     body: 'Este sitio web respeta rigurosamente tus decisiones de privacidad mediante la implementación de Google Consent Mode v2. Por defecto, todo rastreo analítico y publicitario está completamente denegado. Solo recolectaremos y procesaremos tus datos de navegación si decides otorgar tu consentimiento explícito a través de nuestro banner flotante de cookies. Puedes revocar este permiso en cualquier momento borrando las cookies de tu navegador.',
                 },
                 {
-                    heading: 'Derechos del Titular (Habeas Data)',
-                    body: `Como titular de los datos personales, tienes derecho a conocer, actualizar, rectificar y solicitar la supresión de tus datos de nuestras bases de datos en cualquier momento. Para ejercer estos derechos, o ante cualquier duda sobre esta política, puedes comunicarte directamente con el Responsable enviando un correo electrónico a: ${legalEntity.email}.`,
+                    heading: 'Derechos del Titular',
+                    items: [
+                        {
+                            term: 'Habeas Data (Colombia)',
+                            text: 'Como titular de los datos tienes derecho a conocer, actualizar y rectificar tus datos, solicitar prueba de la autorización otorgada, ser informado sobre su uso, revocar la autorización o pedir la supresión de los datos y presentar quejas ante la Superintendencia de Industria y Comercio. Atendemos las consultas en un máximo de 10 días hábiles y los reclamos en un máximo de 15 días hábiles.',
+                        },
+                        {
+                            term: 'RGPD (Unión Europea)',
+                            text: 'Si te encuentras en la Unión Europea o el Espacio Económico Europeo, puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, y retirar tu consentimiento en cualquier momento sin que ello afecte a la licitud del tratamiento previo. Respondemos en el plazo de un mes. También puedes presentar una reclamación ante la autoridad de control de tu país (en España, la Agencia Española de Protección de Datos, aepd.es).',
+                        },
+                        {
+                            term: 'Cómo Ejercerlos',
+                            text: `Escríbenos a ${legalEntity.email} indicando qué derecho quieres ejercer y el correo con el que nos contactaste o reservaste. Si cancelas una reunión no se borran por ello tus datos: pídenos la supresión expresamente si la quieres.`,
+                        },
+                    ],
+                },
+                {
+                    heading: 'Seguridad',
+                    body: 'Todas las comunicaciones con este sitio y con la agenda viajan cifradas (HTTPS). El acceso a los datos está restringido al equipo de CTG Code y aplicamos medidas técnicas razonables para protegerlos frente a accesos no autorizados, pérdida o alteración.',
+                },
+                {
+                    heading: 'Menores de Edad',
+                    body: 'Este sitio y sus formularios están dirigidos a personas mayores de edad y a empresas. No recopilamos a sabiendas datos de menores; si detectamos que los hemos recibido, los eliminaremos.',
+                },
+                {
+                    heading: 'Cambios en esta Política',
+                    body: 'Podemos actualizar esta política cuando cambien nuestros servicios o la normativa. La fecha de la última actualización figura en este documento; si un cambio afecta de forma relevante al uso de tus datos, te lo haremos saber por los medios de contacto que nos hayas facilitado.',
                 },
             ],
         },
@@ -1186,7 +1278,7 @@ const es: LocaleSchema = {
                     items: [
                         {
                             term: 'Compromiso de Calidad',
-                            text: 'Nos comprometemos formalmente a construir e implementar nuestras soluciones utilizando proveedores de infraestructura y servicios serios, consolidados y de alto estándar a nivel mundial (tales como Google, GitHub, Formspree, Hostinger, entre otros), con el único objetivo de disminuir al máximo cualquier riesgo de fallo en el servicio o vulnerabilidad de seguridad.',
+                            text: 'Nos comprometemos formalmente a construir e implementar nuestras soluciones utilizando proveedores de infraestructura y servicios serios, consolidados y de alto estándar a nivel mundial (tales como Google, GitHub, Formspree, Cloudflare, Hostinger, entre otros), con el único objetivo de disminuir al máximo cualquier riesgo de fallo en el servicio o vulnerabilidad de seguridad.',
                         },
                         {
                             term: 'Fallas Fuera de Control',
@@ -1199,8 +1291,33 @@ const es: LocaleSchema = {
                     ],
                 },
                 {
+                    heading: 'Agenda de Videollamadas',
+                    items: [
+                        {
+                            term: 'Naturaleza de la Reunión',
+                            text: 'Las videollamadas que se reservan en la agenda son gratuitas y tienen carácter informativo. Reservar una no crea ningún contrato ni obligación para ninguna de las partes: cualquier servicio que acordemos después se formalizará por escrito de forma independiente.',
+                        },
+                        {
+                            term: 'Datos de la Reserva',
+                            text: 'Te comprometes a facilitar datos verdaderos y un correo electrónico al que tengas acceso, pues es ahí donde llega la invitación con el enlace de Google Meet. El tratamiento de esos datos se rige por nuestra Política de Privacidad.',
+                        },
+                        {
+                            term: 'Horarios',
+                            text: 'Los huecos se muestran en la zona horaria que detecta tu dispositivo o que eliges en la página. Mostrar un hueco no garantiza su disponibilidad hasta que recibes la confirmación; si otra persona lo reserva antes, te pediremos que elijas otro.',
+                        },
+                        {
+                            term: 'Cambios y Cancelaciones',
+                            text: 'Puedes cancelar o pedir mover la reunión desde la propia invitación de Google Calendar o escribiéndonos. CTG Code puede reprogramar o cancelar una reunión por causas justificadas, avisándote con la mayor antelación posible.',
+                        },
+                        {
+                            term: 'Uso Adecuado',
+                            text: 'Queda prohibido reservar de forma automatizada, masiva o con datos de terceros sin su permiso, así como usar la agenda para enviar publicidad no solicitada. Para evitarlo aplicamos verificaciones antiabuso y nos reservamos el derecho a rechazar o cancelar las reservas que incumplan estas condiciones.',
+                        },
+                    ],
+                },
+                {
                     heading: 'Ley Aplicable y Jurisdicción',
-                    body: 'Estos términos se rigen e interpretan bajo las leyes de la República de Colombia. Cualquier disputa, reclamación o controversia derivada del uso de este sitio web o de la ejecución de nuestros servicios de desarrollo será sometida a la jurisdicción exclusiva de los tribunales de la ciudad de Cartagena, Colombia.',
+                    body: 'Estos términos se rigen e interpretan bajo las leyes de la República de Colombia. Cualquier disputa, reclamación o controversia derivada del uso de este sitio web o de la ejecución de nuestros servicios de desarrollo será sometida a la jurisdicción exclusiva de los tribunales de la ciudad de Cartagena, Colombia. Lo anterior se entiende sin perjuicio de los derechos que la normativa imperativa de protección de los consumidores de tu país de residencia te reconozca.',
                 },
             ],
         },
@@ -1262,8 +1379,10 @@ const es: LocaleSchema = {
             optional: 'opcional',
             submit: 'Confirmar videollamada',
             submitting: 'Fijando rumbo…',
-            consent: 'Usamos estos datos solo para preparar y celebrar la reunión. {privacy}.',
+            consent: 'He leído la {privacy} y autorizo a CTG Code a tratar mis datos para agendar y preparar esta reunión.',
             privacyLink: 'Política de privacidad',
+            basicInfo:
+                'Responsable: CTG Code SAS (Colombia). Finalidad: gestionar la reunión. Destinatarios: Google (Calendar y Meet) y nuestros proveedores, con transferencia fuera de la UE. Derechos: acceso, rectificación, supresión y los demás que indica la política, en contacto@ctgcode.com.',
         },
         errors: {
             slotTaken: 'Alguien acaba de reservar esa hora. Elige otra: la lista ya está al día.',
@@ -1331,6 +1450,8 @@ const es: LocaleSchema = {
             direct: '¿Algo más directo?',
             whatsappAria: 'Escríbenos por WhatsApp',
             whatsappMessage: 'Hola, CTG Code. Los encontré en su web y quiero contarles un proyecto.',
+            consent: 'He leído la {privacy} y autorizo a CTG Code a tratar mis datos para responder a mi solicitud.',
+            privacyLink: 'política de privacidad',
         },
         success: '¡Rumbo fijado!',
         messageSent: 'Hemos recibido tu idea. Nos pondremos en contacto contigo tan pronto como nos sea posible.',
