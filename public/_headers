@@ -18,3 +18,12 @@ https://ctgcode.pages.dev/*
   X-Robots-Tag: noindex
 https://:deployment.ctgcode.pages.dev/*
   X-Robots-Tag: noindex
+
+# Manifiesto ARD (y su copia con el nombre antiguo, ver astro.config.mjs): lo
+# leen registros y agentes desde cualquier origen, así que se permite CORS.
+/.well-known/ard.json
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *
+/.well-known/ai-catalog.json
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *

@@ -20,15 +20,18 @@ interface Props {
   href: string;
   name?: string;
   class?: string;
+  /** WebMCP: descripción del campo para los agentes de IA del navegador. */
+  toolParam?: string;
 }
 
-const { text, linkText, href, name = "privacy_consent", class: className } = Astro.props;
+const { text, linkText, href, name = "privacy_consent", class: className, toolParam } = Astro.props;
 const [pre, post = ""] = text.split("{privacy}");
 ---
 
 <label class:list={["consent", className]}>
   <span class="consent-box">
-    <input class="consent-input" type="checkbox" name={name} value="true" required />
+    <input class="consent-input" type="checkbox" name={name} value="true" required
+      toolparamdescription={toolParam} />
     <svg class="consent-mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
       <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2"
         stroke-linecap="round" stroke-linejoin="round" />

@@ -36,6 +36,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = locales[lang].agenda;
+const tools = locales[lang].agentTools.booking;
 const privacyHref = localizedPath(lang, locales[lang].footer.privacySlug);
 
 /* Lo que el script necesita: la API, la clave pública de Turnstile y los
@@ -207,17 +208,20 @@ const clocks = [
                 <p class="agd-step-hint">{t.steps.details.hint}</p>
               </header>
 
-              <form class="agd-form" data-form>
+              <!-- WebMCP declarativo (ver Footer): el agente del navegador puede
+                   rellenar los datos; la hora se elige en el calendario y el
+                   envío, la casilla y Turnstile siguen siendo del visitante. -->
+              <form class="agd-form" data-form toolname="book-video-call" tooldescription={tools.description}>
                 <div class="agd-row">
                   <label class="agd-field">
                     <span class="agd-label">{t.form.name}</span>
                     <input class="agd-input" type="text" name="name" autocomplete="name"
-                      placeholder={t.form.namePlaceholder} required minlength="2" maxlength="120" />
+                      toolparamdescription={tools.name} placeholder={t.form.namePlaceholder} required minlength="2" maxlength="120" />
                   </label>
                   <label class="agd-field">
                     <span class="agd-label">{t.form.email}</span>
                     <input class="agd-input" type="email" name="email" autocomplete="email"
-                      placeholder={t.form.emailPlaceholder} required maxlength="254" />
+                      toolparamdescription={tools.email} placeholder={t.form.emailPlaceholder} required maxlength="254" />
                   </label>
                 </div>
 
@@ -225,12 +229,12 @@ const clocks = [
                   <label class="agd-field">
                     <span class="agd-label">{t.form.company} <em class="agd-optional">· {t.form.optional}</em></span>
                     <input class="agd-input" type="text" name="company" autocomplete="organization"
-                      placeholder={t.form.companyPlaceholder} maxlength="160" />
+                      toolparamdescription={tools.company} placeholder={t.form.companyPlaceholder} maxlength="160" />
                   </label>
                   <label class="agd-field">
                     <span class="agd-label">{t.form.phone} <em class="agd-optional">· {t.form.optional}</em></span>
                     <input class="agd-input" type="tel" name="phone" autocomplete="tel"
-                      placeholder={phoneExampleForTimeZone(null)} maxlength="40" data-phone />
+                      toolparamdescription={tools.phone} placeholder={phoneExampleForTimeZone(null)} maxlength="40" data-phone />
                   </label>
                 </div>
 
@@ -238,11 +242,13 @@ const clocks = [
                   <legend class="agd-label">{t.form.language}</legend>
                   <div class="agd-seg">
                     <label class="agd-seg-opt">
-                      <input class="agd-sr" type="radio" name="meeting_language" value="es" checked={lang === "es"} />
+                      <input class="agd-sr" type="radio" name="meeting_language" value="es" checked={lang === "es"}
+                        toolparamdescription={tools.meetingLanguage} />
                       <span>{t.form.languageEs}</span>
                     </label>
                     <label class="agd-seg-opt">
-                      <input class="agd-sr" type="radio" name="meeting_language" value="en" checked={lang === "en"} />
+                      <input class="agd-sr" type="radio" name="meeting_language" value="en" checked={lang === "en"}
+                        toolparamdescription={tools.meetingLanguage} />
                       <span>{t.form.languageEn}</span>
                     </label>
                   </div>
@@ -251,12 +257,15 @@ const clocks = [
                 <label class="agd-field">
                   <span class="agd-label">{t.form.topic} <em class="agd-optional">· {t.form.optional}</em></span>
                   <textarea class="agd-input agd-textarea" name="topic" rows="3" maxlength="2000"
+                    toolparamdescription={tools.topic}
                     placeholder={t.form.topicPlaceholder}></textarea>
                 </label>
 
-                <!-- Trampa para bots: un humano no la ve ni la rellena. -->
+                <!-- Trampa para bots: un humano no la ve ni la rellena. Sin `name`
+                     para que no entre en el esquema WebMCP: un agente legítimo
+                     no debe verla como un campo más y caer en ella. -->
                 <div class="agd-hp" aria-hidden="true">
-                  <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+                  <label>Website <input type="text" tabindex="-1" autocomplete="off" data-hp /></label>
                 </div>
 
                 <div class="agd-turnstile" data-turnstile></div>
@@ -264,7 +273,8 @@ const clocks = [
                 <!-- Autorización previa, expresa e informada (Ley 1581 / RGPD):
                      sin marcarla el navegador no deja enviar. Debajo, la
                      primera capa informativa; la política es la segunda. -->
-                <ConsentCheck class="agd-consent" text={t.form.consent} linkText={t.form.privacyLink} href={privacyHref} />
+                <ConsentCheck class="agd-consent" text={t.form.consent} linkText={t.form.privacyLink} href={privacyHref}
+                  toolParam={tools.consent} />
                 <p class="agd-basic-info">{t.form.basicInfo}</p>
 
                 <p class="agd-error" role="alert" data-error hidden></p>

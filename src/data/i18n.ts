@@ -659,6 +659,31 @@ export type LocaleSchema = {
         action: string;
         dismiss: string;
     };
+    /**
+     * WebMCP declarativo: descripciones que leen los agentes de IA del
+     * navegador (no se ven en pantalla) para rellenar los formularios por el
+     * visitante. El nombre de cada herramienta (`toolname`) es un identificador
+     * técnico fijo y no se traduce; vive en el componente.
+     */
+    agentTools: {
+        contact: {
+            description: string;
+            name: string;
+            email: string;
+            message: string;
+            consent: string;
+        };
+        booking: {
+            description: string;
+            name: string;
+            email: string;
+            company: string;
+            phone: string;
+            meetingLanguage: string;
+            topic: string;
+            consent: string;
+        };
+    };
     cookies: {
         message: string;
         accept: string;

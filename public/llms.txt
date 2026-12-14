@@ -2,7 +2,7 @@
 
 > Estudio de software en Cartagena de Indias (Colombia). Desarrollo de software a la medida y sitios web de alto rendimiento, con arquitectura limpia y velocidad medida, para clientes en Colombia y el resto del mundo.
 
-> Actualizado: 2026-11-28
+> Actualizado: 2026-12-14
 
 CTG Code es el estudio de David Serrano. Trabaja en remoto a nivel nacional e internacional. Cada proyecto se cotiza a precio cerrado sobre un alcance acordado, con hitos definidos y 30 días de garantía post-entrega. El sitio es bilingüe: español (por defecto) e inglés.
 
@@ -37,10 +37,13 @@ Las tres automatizaciones —control de acceso, motor de reservas y alertas de f
 
 ## Contacto
 
+- [Agenda de videollamadas](https://ctgcode.com/agenda/) ([EN](https://ctgcode.com/en/agenda/)): reserva de una videollamada por Google Meet de 30 o 60 minutos, en la hora local del visitante, con invitación inmediata por correo. Atienden desde Cartagena y desde España.
 - [Formulario de contacto](https://ctgcode.com/#contact): en el pie de página del sitio.
 - WhatsApp: +57 305 253 2602
 - Correo: contacto@ctgcode.com
 - Skill para agentes: [submit-lead](https://ctgcode.com/.well-known/agent-skills/index.json) — cómo enviar un lead mediante el formulario público.
+- Herramientas WebMCP (declarativas) para agentes del navegador: `contact-ctg-code` (el formulario de contacto, en todas las páginas) y `book-video-call` (los datos de la reserva, en la agenda). El agente rellena; revisar, autorizar los datos y enviar es siempre del visitante.
+- Manifiesto ARD con todo lo anterior: [/.well-known/ard.json](https://ctgcode.com/.well-known/ard.json).
 
 ## Optional
 

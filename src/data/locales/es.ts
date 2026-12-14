@@ -1416,6 +1416,27 @@ const es: LocaleSchema = {
         action: 'Ver en español',
         dismiss: 'Cerrar aviso',
     },
+    agentTools: {
+        contact: {
+            description:
+                'Envía un mensaje a CTG Code, estudio de software en Cartagena de Indias, para pedir una cotización o contar un proyecto (software a la medida, sitios web o automatizaciones). Responden por correo. El visitante debe revisar el formulario, aceptar la política de privacidad y enviarlo él mismo.',
+            name: 'Nombre de la persona que escribe.',
+            email: 'Correo electrónico donde CTG Code responderá.',
+            message: 'El mensaje: qué se quiere construir o qué se necesita, con el contexto que ayude a cotizar.',
+            consent: 'Autorización para tratar los datos según la política de privacidad. Solo puede marcarla el propio visitante tras leerla.',
+        },
+        booking: {
+            description:
+                'Datos para reservar una videollamada con CTG Code por Google Meet. Antes hay que elegir día y hora en el calendario de esta misma página (en la hora local del visitante); sin una hora elegida no se puede enviar. El visitante debe revisar los datos, aceptar la política de privacidad, superar la verificación anti-bots y enviarlo él mismo; recibirá la invitación por correo.',
+            name: 'Nombre de la persona que asistirá a la videollamada.',
+            email: 'Correo donde llegará la invitación de Google Meet.',
+            company: 'Empresa u organización (opcional).',
+            phone: 'Teléfono de contacto con prefijo internacional (opcional).',
+            meetingLanguage: 'Idioma de la reunión: «es» para español o «en» para inglés.',
+            topic: 'De qué se quiere hablar en la llamada (opcional).',
+            consent: 'Autorización para tratar los datos según la política de privacidad. Solo puede marcarla el propio visitante tras leerla.',
+        },
+    },
     cookies: {
         message: 'Usamos cookies para medir el tráfico y mejorar el sitio. Nada se activa hasta que decidas.',
         accept: 'Aceptar',

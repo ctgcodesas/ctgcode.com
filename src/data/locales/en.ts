@@ -1416,6 +1416,27 @@ const en: LocaleSchema = {
         action: 'View in English',
         dismiss: 'Dismiss',
     },
+    agentTools: {
+        contact: {
+            description:
+                'Send a message to CTG Code, a software studio in Cartagena, Colombia, to request a quote or describe a project (custom software, websites or automations). They reply by email. The visitor must review the form, accept the privacy policy and submit it themselves.',
+            name: 'Name of the person writing.',
+            email: 'Email address where CTG Code will reply.',
+            message: 'The message: what they want to build or need, with any context that helps prepare a quote.',
+            consent: 'Consent to process the data under the privacy policy. Only the visitor may tick it, after reading it.',
+        },
+        booking: {
+            description:
+                'Details to book a Google Meet video call with CTG Code. A day and time must first be picked in the calendar on this same page (in the visitor\'s local time); without a time the form cannot be sent. The visitor must review the details, accept the privacy policy, pass the anti-bot check and submit it themselves; the invitation arrives by email.',
+            name: 'Name of the person attending the call.',
+            email: 'Email address where the Google Meet invitation will be sent.',
+            company: 'Company or organisation (optional).',
+            phone: 'Contact phone number with international prefix (optional).',
+            meetingLanguage: 'Meeting language: "es" for Spanish or "en" for English.',
+            topic: 'What they would like to talk about on the call (optional).',
+            consent: 'Consent to process the data under the privacy policy. Only the visitor may tick it, after reading it.',
+        },
+    },
     cookies: {
         message: 'We use cookies to measure traffic and improve the site. Nothing runs until you decide.',
         accept: 'Accept',

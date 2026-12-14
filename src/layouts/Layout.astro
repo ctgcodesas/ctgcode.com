@@ -124,6 +124,9 @@ const schema = buildSchema({
     <!-- Descubrimiento por agentes (RFC 9727): catálogo de recursos
          machine-readables del sitio, servido en /.well-known/api-catalog. -->
     <link rel="api-catalog" href="/.well-known/api-catalog" />
+    <!-- ARD (Agentic Resource Discovery): manifiesto de lo que el sitio ofrece
+         a los agentes (skill, herramientas WebMCP, agent card, llms.txt). -->
+    <link rel="ard" type="application/json" href="/.well-known/ard.json" />
 
     <!-- 3. UX / UI Metadatos -->
     <meta name="theme-color" content="#0b0718" />

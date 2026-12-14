@@ -1,0 +1,75 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "CTG Code",
+    "documentationUrl": "https://ctgcode.com/llms.txt",
+    "logoUrl": "https://ctgcode.com/logo.svg"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:ctgcode.com:webmcp/book-video-call",
+      "displayName": "Book a video call with CTG Code",
+      "type": "text/html",
+      "url": "https://ctgcode.com/en/agenda/",
+      "description": "Booking page for a Google Meet video call with CTG Code, a software studio in Cartagena, Colombia. Exposes a declarative WebMCP tool (book-video-call) so an in-browser agent can fill in the visitor's details; the visitor picks the time slot, accepts the privacy policy, passes the anti-bot check and submits. Spanish version at https://ctgcode.com/agenda/.",
+      "tags": ["booking", "video-call", "software-studio", "webmcp"],
+      "capabilities": ["book-video-call"],
+      "representativeQueries": [
+        "book a video call with CTG Code",
+        "schedule a meeting with a software studio in Cartagena",
+        "agendar una videollamada con CTG Code"
+      ]
+    },
+    {
+      "identifier": "urn:air:ctgcode.com:skill/submit-lead",
+      "displayName": "Submit a lead to CTG Code",
+      "type": "application/agent-skills+md",
+      "url": "https://ctgcode.com/.well-known/agent-skills/submit-lead/SKILL.md",
+      "description": "Agent skill to send CTG Code a project enquiry or quote request (name, email and message) through the site's public contact form. The same form is exposed on every page as the declarative WebMCP tool contact-ctg-code.",
+      "tags": ["contact", "lead", "quote", "software-development"],
+      "capabilities": ["submit-lead", "contact-ctg-code"],
+      "representativeQueries": [
+        "request a quote for custom software from CTG Code",
+        "contact a web development studio in Cartagena, Colombia",
+        "send a project enquiry to CTG Code"
+      ]
+    },
+    {
+      "identifier": "urn:air:ctgcode.com:agent-card",
+      "displayName": "CTG Code agent card",
+      "type": "application/agent-card+json",
+      "url": "https://ctgcode.com/.well-known/agent-card.json",
+      "description": "Informational agent card for CTG Code: who the studio is, its published skills and its direct contact channels. It describes a static web presence, not a live, invokable agent endpoint.",
+      "tags": ["software-studio", "cartagena", "colombia"],
+      "representativeQueries": [
+        "what does CTG Code do",
+        "how to contact CTG Code software studio"
+      ]
+    },
+    {
+      "identifier": "urn:air:ctgcode.com:api-catalog",
+      "displayName": "CTG Code API catalog",
+      "type": "application/linkset+json",
+      "url": "https://ctgcode.com/.well-known/api-catalog",
+      "description": "RFC 9727 API catalog for ctgcode.com: links to the sitemap and to the schema.org structured data embedded in every page.",
+      "tags": ["api-catalog", "sitemap", "structured-data"],
+      "representativeQueries": [
+        "list the machine-readable resources of ctgcode.com",
+        "find the sitemap of CTG Code"
+      ]
+    },
+    {
+      "identifier": "urn:air:ctgcode.com:docs/llms",
+      "displayName": "CTG Code site guide for LLMs",
+      "type": "text/markdown",
+      "url": "https://ctgcode.com/llms.txt",
+      "description": "llms.txt summary of CTG Code: services (custom software, high-performance websites, automations), projects, how they work and how to get in touch, in plain Markdown for language models.",
+      "tags": ["llms-txt", "documentation", "software-studio"],
+      "representativeQueries": [
+        "what services does CTG Code offer",
+        "custom software development studio in Cartagena de Indias",
+        "summary of CTG Code for an AI assistant"
+      ]
+    }
+  ]
+}

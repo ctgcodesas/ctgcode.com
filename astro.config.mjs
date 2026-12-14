@@ -1,4 +1,4 @@
-import { writeFile } from "node:fs/promises";
+import { copyFile, writeFile } from "node:fs/promises";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { defaultLang, localizedPath, pageSlug } from "./src/data/i18n";
@@ -62,6 +62,25 @@ const pagesRedirects = () => ({
   },
 });
 
+/**
+ * ARD (Agentic Resource Discovery) publica su manifiesto en
+ * `/.well-known/ard.json`; la versión anterior de la especificación lo llamaba
+ * `/.well-known/ai-catalog.json` y algunos lectores (entre ellos el escáner de
+ * Cloudflare) aún solo miran ese. Se mantiene UN archivo fuente en `public/` y
+ * aquí se copia byte a byte al nombre antiguo, para que nunca diverjan.
+ */
+const ardLegacyCopy = () => ({
+  name: "ard-legacy-copy",
+  hooks: {
+    "astro:build:done": async ({ dir }) => {
+      await copyFile(
+        new URL(".well-known/ard.json", dir),
+        new URL(".well-known/ai-catalog.json", dir),
+      );
+    },
+  },
+});
+
 const siteUrl = "https://ctgcode.com";
 
 const normalizePathname = (pathname) => {
@@ -117,6 +136,7 @@ export default defineConfig({
   site: "https://ctgcode.com",
   integrations: [
     pagesRedirects(),
+    ardLegacyCopy(),
     sitemap({
       /* Sin la opción `i18n` de la integración: los grupos de idioma (con
          `es-CO` y x-default, igual que el <head>) los arma `serialize`. */

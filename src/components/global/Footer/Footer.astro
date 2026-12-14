@@ -38,6 +38,7 @@ interface Props {
 
 const { lang, pageName } = Astro.props;
 const t: LocaleSchema = locales[lang];
+const tools = t.agentTools.contact;
 const whatsappNumber = siteConfig.whatsapp[lang];
 
 const otherLang = lang === "es" ? "en" : "es";
@@ -156,11 +157,17 @@ const legalItems = [
         </button>
       </div>
 
+      <!-- WebMCP declarativo: `toolname` y las descripciones exponen este
+           formulario a los agentes de IA del navegador del visitante. Sin
+           `toolautosubmit` a propósito: el agente lo rellena, pero revisarlo,
+           autorizar los datos y enviarlo sigue siendo cosa de la persona. -->
       <form
         class="ft-form"
         data-contact-form
         action="https://formspree.io/f/xnjeaorj"
         method="post"
+        toolname="contact-ctg-code"
+        tooldescription={tools.description}
       >
         <div class="ft-form-row">
           <label class="ft-field">
@@ -170,6 +177,7 @@ const legalItems = [
               type="text"
               name="name"
               autocomplete="name"
+              toolparamdescription={tools.name}
               placeholder={t.footer.form.namePlaceholder}
               required
             />
@@ -182,6 +190,7 @@ const legalItems = [
               type="email"
               name="email"
               autocomplete="email"
+              toolparamdescription={tools.email}
               placeholder={t.footer.form.emailPlaceholder}
               required
             />
@@ -194,6 +203,7 @@ const legalItems = [
             class="ft-input ft-textarea"
             name="message"
             rows="4"
+            toolparamdescription={tools.message}
             placeholder={t.footer.form.messagePlaceholder}
             required></textarea>
         </label>
@@ -204,6 +214,7 @@ const legalItems = [
           text={t.footer.form.consent}
           linkText={t.footer.form.privacyLink}
           href={localizedPath(lang, t.footer.privacySlug)}
+          toolParam={tools.consent}
         />
 
         <!-- La fila se lee de izquierda a derecha como una frase: el envío (con

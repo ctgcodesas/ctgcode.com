@@ -1172,3 +1172,22 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 ### Corregido
 
 - **Metadescripciones demasiado largas** (Bing avisa a partir de 160 caracteres): se acortan la de la agenda (ES 168 → 148, EN 159 → 137) y la de la política de privacidad (ES 197 → 138, EN 178 → 141), sin perder lo que dicen. Todas las páginas del sitemap quedan en 160 o menos.
+
+## [1.3.0] - 2026-12-14
+
+### Añadido
+
+- **WebMCP declarativo** en los dos formularios del sitio, para que un agente de IA del navegador del visitante pueda rellenarlos por él:
+  - `contact-ctg-code`: el formulario de contacto del pie, presente en todas las páginas.
+  - `book-video-call`: los datos de la reserva en la agenda. La descripción avisa de que antes hay que elegir día y hora en el calendario.
+  - Ninguno lleva `toolautosubmit`: el agente rellena, pero revisar, marcar la autorización de datos, superar Turnstile (en la agenda) y enviar sigue siendo del visitante.
+  - Los textos que leen los agentes están en ambos idiomas en la nueva sección `agentTools` de los locales.
+- **Manifiesto ARD** (Agentic Resource Discovery) en `/.well-known/ard.json`, con copia en `/.well-known/ai-catalog.json` (el nombre anterior de la especificación, que aún consultan algunos lectores), enlazado con `<link rel="ard">` en todas las páginas. Enumera solo lo que existe: la reserva de videollamadas, la skill `submit-lead`, la agent card, el catálogo de API y `llms.txt`. Valida contra los esquemas oficiales `ai-catalog.schema.json` y `ard-entry.schema.json`.
+- `llms.txt` menciona la agenda, las herramientas WebMCP y el manifiesto ARD.
+
+### Técnico
+
+- La trampa antibots de la agenda pierde su `name` (se lee por `data-hp`): así no entra en el esquema WebMCP y un agente legítimo no la toma por un campo más.
+- `ai-catalog.json` lo genera la integración `ardLegacyCopy` de `astro.config.mjs` copiando `ard.json` al terminar el build: una sola fuente, sin divergencias. En `bun run dev` solo existe `ard.json`.
+- `_headers` sirve ambos manifiestos como `application/json` con `Access-Control-Allow-Origin: *`.
+- `src/webmcp.d.ts` declara los atributos `toolname`, `tooldescription`, `toolautosubmit` y `toolparamdescription` para los tipos de HTML de Astro.

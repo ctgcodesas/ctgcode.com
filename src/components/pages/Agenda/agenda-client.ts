@@ -478,7 +478,7 @@ export function initAgenda(): void {
       locale: cfg.lang,
       timezone: state.tz,
       turnstile_token: state.token,
-      website: value("website"),
+      website: els.form.querySelector<HTMLInputElement>("[data-hp]")?.value ?? "",
       privacy_consent: data.get("privacy_consent") === "true",
     };
 
