@@ -1355,6 +1355,7 @@ const es: LocaleSchema = {
             pickTime: 'Elige una hora para continuar.',
             slotsAvailable: '{n} huecos libres',
             noneAvailable: 'Sin huecos',
+            prefillUnavailable: 'La hora que traías ya no está libre. Elige otra.',
         },
         clocks: { you: 'Tú', cartagena: 'Cartagena', madrid: 'Madrid', now: 'ahora' },
         summary: {

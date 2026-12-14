@@ -43,6 +43,7 @@ Las tres automatizaciones —control de acceso, motor de reservas y alertas de f
 - Correo: contacto@ctgcode.com
 - Skill para agentes: [submit-lead](https://ctgcode.com/.well-known/agent-skills/index.json) — cómo enviar un lead mediante el formulario público.
 - Herramientas WebMCP (declarativas) para agentes del navegador: `contact-ctg-code` (el formulario de contacto, en todas las páginas) y `book-video-call` (los datos de la reserva, en la agenda). El agente rellena; revisar, autorizar los datos y enviar es siempre del visitante.
+- Servidor MCP de solo lectura en `https://agenda.ctgcode.com/mcp` (Streamable HTTP): `get_available_slots` (huecos libres en cualquier zona horaria), `get_booking_link` (enlace a la agenda con la hora ya elegida; la persona confirma allí) y `get_studio_info`. No reserva por sí mismo. [Server Card](https://ctgcode.com/.well-known/mcp/server-card.json).
 - Manifiesto ARD con todo lo anterior: [/.well-known/ard.json](https://ctgcode.com/.well-known/ard.json).
 
 ## Optional

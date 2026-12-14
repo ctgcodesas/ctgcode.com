@@ -619,6 +619,46 @@ export function initAgenda(): void {
   els.form.addEventListener("focusin", requestTurnstile, { once: true });
   els.again.addEventListener("click", again);
 
+  // ---- relevo desde un agente (MCP) ---------------------------------------
+  // `get_booking_link` del servidor MCP devuelve `/agenda/?start=<ISO>&duration=<30|60>`:
+  // la persona llega con la hora ya elegida y termina aquí, con Turnstile y la
+  // casilla de consentimiento. En la URL solo viaja la hora, nunca datos personales.
+  const params = new URLSearchParams(location.search);
+  const prefillDuration = Number(params.get("duration"));
+  const prefillRaw = params.get("start");
+  const prefillStart = prefillRaw ? new Date(prefillRaw) : null;
+  const prefill = prefillStart && !Number.isNaN(prefillStart.getTime()) ? prefillStart : null;
+  if (prefillDuration === 30 || prefillDuration === 60) {
+    state.duration = prefillDuration;
+    for (const r of els.durations) r.checked = Number(r.value) === prefillDuration;
+  }
+  if (prefillRaw || params.has("duration")) {
+    // Se consume una sola vez: recargar no vuelve a aplicar una hora vieja.
+    params.delete("start");
+    params.delete("duration");
+    const qs = params.toString();
+    history.replaceState(history.state, "", `${location.pathname}${qs ? `?${qs}` : ""}${location.hash}`);
+  }
+
+  function applyPrefill(at: Date) {
+    const match = state.slots.find((s) => s.getTime() === at.getTime());
+    if (match) {
+      state.day = dayKey(match);
+      renderCalendar();
+      setSlot(match);
+      els.details.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+      return;
+    }
+    // Ya no está libre: se abre su día si aún quedan huecos y se avisa.
+    const key = dayKey(at);
+    if (state.slots.some((s) => dayKey(s) === key)) {
+      state.day = key;
+      renderCalendar();
+    }
+    els.timeStatus.textContent = T.status.prefillUnavailable;
+    els.timeStatus.dataset.tone = "error";
+  }
+
   // ---- arranque -----------------------------------------------------------
   fillTimezones();
   updateClocks();
@@ -626,7 +666,9 @@ export function initAgenda(): void {
   window.setInterval(() => {
     if (!state.slot) updateClocks();
   }, 30_000);
-  void loadSlots();
+  void loadSlots().then(() => {
+    if (prefill && state.slots.length) applyPrefill(prefill);
+  });
 }
 
 function safeTz(tz: string | undefined): string | null {

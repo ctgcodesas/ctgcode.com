@@ -599,6 +599,11 @@ export type LocaleSchema = {
             /** Accesible: «{n} huecos libres». */
             slotsAvailable: string;
             noneAvailable: string;
+            /**
+             * Se llegó con una hora en la URL (`?start=`, el relevo desde un
+             * agente por MCP) y esa hora ya no está libre.
+             */
+            prefillUnavailable: string;
         };
         /** El cronómetro marino: la misma hora en los tres relojes. */
         clocks: { you: string; cartagena: string; madrid: string; now: string };

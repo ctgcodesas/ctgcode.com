@@ -1191,3 +1191,16 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 - `ai-catalog.json` lo genera la integración `ardLegacyCopy` de `astro.config.mjs` copiando `ard.json` al terminar el build: una sola fuente, sin divergencias. En `bun run dev` solo existe `ard.json`.
 - `_headers` sirve ambos manifiestos como `application/json` con `Access-Control-Allow-Origin: *`.
 - `src/webmcp.d.ts` declara los atributos `toolname`, `tooldescription`, `toolautosubmit` y `toolparamdescription` para los tipos de HTML de Astro.
+
+## [1.4.0] - 2026-12-14
+
+### Añadido
+
+- **Servidor MCP de solo lectura** para agentes de IA, en `https://agenda.ctgcode.com/mcp` (backend de la agenda). Tres herramientas: `get_available_slots` (huecos libres en cualquier zona horaria), `get_booking_link` (enlace a la agenda con la hora ya elegida, tras comprobar que sigue libre) y `get_studio_info`. No reserva: la persona termina en la web, con Turnstile y la casilla de consentimiento.
+- **Relevo en la agenda**: `/agenda/?start=<ISO>&duration=<30|60>` llega con la duración, el día y la hora ya elegidos y lleva al visitante a sus datos. Si esa hora ya no está libre, abre su día y lo avisa. En la URL solo viaja la hora, nunca datos personales, y se limpia al aplicarse para que recargar no reutilice una hora vieja.
+- **MCP Server Card** en `/.well-known/mcp/server-card.json`, conforme a SEP-2127 (valida contra la definición `ServerCard` del esquema oficial) y con los campos `serverInfo`/`transport`/`capabilities` que aún piden algunos lectores. Entra también en el manifiesto ARD y en `llms.txt`.
+
+### Técnico
+
+- `_headers` sirve la Server Card con CORS abierto y `Cache-Control: public, max-age=3600`, como pide la especificación.
+- Nuevo texto `agenda.status.prefillUnavailable` en ambos idiomas.

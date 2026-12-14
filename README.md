@@ -26,7 +26,7 @@ ctgcode.com/
 ├── .github/workflows/   # CI/CD: compila sitio + demos y despliega en Cloudflare Pages.
 ├── .vscode/             # Configuración local de VS Code (extensiones, launch del server).
 ├── functions/           # Cloudflare Pages Functions. Solo `404.ts`: que /404 responda 404 (ver _routes.json).
-├── public/              # Estáticos servidos tal cual: favicons, robots.txt, llms.txt, imágenes OG, _headers, _routes.json y .well-known/ (descubrimiento para agentes: ARD, agent card, skills, api-catalog).
+├── public/              # Estáticos servidos tal cual: favicons, robots.txt, llms.txt, imágenes OG, _headers, _routes.json y .well-known/ (descubrimiento para agentes: ARD, MCP Server Card, agent card, skills, api-catalog).
 ├── scripts/             # Tooling de build en Node: generación de assets del prebuild (OG).
 └── src/                 # Código fuente del sitio.
     ├── assets/          # Recursos del frontend (logo, íconos SVG).

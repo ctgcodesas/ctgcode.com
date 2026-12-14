@@ -27,3 +27,14 @@ https://:deployment.ctgcode.pages.dev/*
 /.well-known/ai-catalog.json
   Content-Type: application/json
   Access-Control-Allow-Origin: *
+
+# MCP Server Card: metadatos públicos de solo lectura (SEP-2127 pide CORS
+# abierto y caché). Se sirve como JSON genérico porque es lo que esperan los
+# lectores de esta ruta; el tipo propio es application/mcp-server-card+json.
+/.well-known/mcp/server-card.json
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET
+  Access-Control-Allow-Headers: Content-Type, If-None-Match
+  Access-Control-Expose-Headers: ETag
+  Cache-Control: public, max-age=3600

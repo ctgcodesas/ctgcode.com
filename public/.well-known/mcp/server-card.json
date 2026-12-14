@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.ctgcode/agenda",
+  "version": "1.0.0",
+  "title": "CTG Code · Agenda",
+  "description": "Free video-call times with CTG Code and booking links (read-only).",
+  "websiteUrl": "https://ctgcode.com/en/agenda/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agenda.ctgcode.com/mcp",
+      "supportedProtocolVersions": ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26"]
+    }
+  ],
+  "serverInfo": {
+    "name": "com.ctgcode/agenda",
+    "title": "CTG Code · Agenda",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://agenda.ctgcode.com/mcp"
+  },
+  "capabilities": {
+    "tools": { "listChanged": false }
+  }
+}
