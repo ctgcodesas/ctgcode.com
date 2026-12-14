@@ -1,0 +1,840 @@
+/* ===========================================================================
+   AGENDA · la carta y la bitácora   (PÁGINA — co-ubicado con Agenda.astro)
+
+   Bajo el cielo del hero, el mar. A babor la CARTA, abierta sobre el agua
+   (sin caja): duración, zona, calendario y horas. A estribor la BITÁCORA, la
+   única pieza con casco: una tarjeta con filo de atardecer (no pegajosa: es
+   más alta que la pantalla y el envío quedaría fuera de alcance), con el cronómetro de tres relojes arriba y el formulario debajo.
+   Lo abierto frente a lo cerrado es la asimetría: 7/5, no 6/6.
+
+   Anti-scroll-horizontal: `.agd` recorta en X.
+   =========================================================================== */
+
+.agd {
+  position: relative;
+  overflow-x: clip;
+  background-color: var(--palette-night);
+  padding-bottom: var(--space-2xl);
+}
+
+.agd > section {
+  position: relative;
+}
+
+.agd-wrap {
+  width: 100%;
+  max-width: var(--wrap-view);
+  margin-inline: auto;
+  padding-inline: var(--content-padding);
+}
+
+.agd-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.agd-noscript {
+  margin-bottom: var(--space-lg);
+  color: var(--color-text-muted);
+}
+
+/* ---- La composición -------------------------------------------------------- */
+.agd-grid {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+@media (min-width: 62rem) {
+  .agd-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(var(--space-lg), 4vw, var(--space-2xl));
+    align-items: start;
+  }
+}
+
+/* Rótulo mono compartido (la voz del estudio) */
+.agd-label {
+  display: block;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.agd-optional {
+  font-style: normal;
+  color: var(--color-text-subtle);
+  text-transform: none;
+  letter-spacing: var(--tracking-normal);
+}
+
+/* ===========================================================================
+   LA CARTA
+   =========================================================================== */
+.agd-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-md) var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--border-thin) solid var(--color-border);
+}
+
+.agd-duration {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+/* El selector segmentado: dos posiciones del mismo mando. */
+.agd-seg {
+  display: inline-flex;
+  padding: var(--space-3xs);
+  border: var(--border-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--color-surface-sunk) 70%, transparent);
+}
+
+.agd-seg-opt {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.agd-seg-opt span {
+  display: block;
+  padding: var(--space-3xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  transition:
+    background-color var(--dur-base) var(--ease-tide),
+    color var(--dur-fast) var(--ease-soft);
+}
+
+.agd-seg-opt:hover span {
+  color: var(--color-heading);
+}
+
+.agd-seg-opt input:checked + span {
+  background: var(--gradient-cta);
+  color: var(--color-on-brand);
+  font-weight: var(--weight-semibold);
+}
+
+.agd-seg-opt input:focus-visible + span {
+  outline: var(--border-thick) solid var(--color-focus);
+  outline-offset: var(--border-thick);
+}
+
+.agd-tz {
+  display: grid;
+  gap: var(--space-2xs);
+  flex: 1 1 16rem;
+  min-width: 0;
+  max-width: 26rem;
+}
+
+/* ---- Pasos ------------------------------------------------------------------ */
+.agd-step {
+  padding-top: var(--space-lg);
+  scroll-margin-top: var(--space-2xl);
+}
+
+.agd-step-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-sm);
+  align-items: baseline;
+  margin-bottom: var(--space-md);
+}
+
+.agd-step-idx {
+  grid-row: span 2;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-eyebrow);
+}
+
+.agd-step-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-extrabold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-heading);
+}
+
+.agd-step-hint {
+  margin: var(--space-3xs) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.agd-status {
+  margin: var(--space-sm) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.agd-status:empty {
+  display: none;
+}
+
+.agd-status[data-tone="error"] {
+  color: var(--color-text);
+}
+
+.agd-status a,
+.agd-error a {
+  color: var(--color-link);
+}
+
+/* ---- Calendario ------------------------------------------------------------- */
+.agd-cal {
+  max-width: 34rem;
+}
+
+.agd-cal-week,
+.agd-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-3xs);
+}
+
+.agd-cal-week {
+  margin-bottom: var(--space-2xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.agd-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 3rem;
+  padding: var(--space-2xs) 0;
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in oklab, var(--color-surface-sunk) 55%, transparent);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-color var(--dur-fast) var(--ease-soft),
+    background-color var(--dur-base) var(--ease-tide),
+    transform var(--dur-base) var(--ease-expo);
+}
+
+.agd-day:not(:disabled):hover {
+  border-color: var(--palette-amber);
+  transform: translateY(-2px);
+}
+
+.agd-day:disabled {
+  cursor: default;
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-text-subtle);
+}
+
+.agd-day[data-past] {
+  opacity: 0.45;
+}
+
+.agd-day-num {
+  font-size: var(--text-sm);
+  line-height: 1;
+}
+
+.agd-day-mon {
+  font-size: var(--text-2xs);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-eyebrow);
+}
+
+.agd-day:disabled .agd-day-mon {
+  color: var(--color-text-subtle);
+}
+
+/* Lo lleno que está el día: una línea de horizonte que se alarga con los
+   huecos libres. Así se lee la disponibilidad sin números. */
+.agd-day-load {
+  position: absolute;
+  inset-inline: 22%;
+  bottom: var(--space-3xs);
+  height: var(--border-thick);
+  border-radius: var(--radius-pill);
+  background: var(--palette-amber);
+  opacity: 0.55;
+  transform-origin: left;
+  transform: scaleX(var(--load, 1));
+}
+
+/* Hoy: un punto frío, el «estás aquí» de la carta. */
+.agd-day[data-today]::before {
+  content: "";
+  position: absolute;
+  top: var(--space-3xs);
+  right: var(--space-3xs);
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+
+.agd-day[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--gradient-cta);
+  color: var(--color-on-brand);
+  box-shadow: var(--glow-coral);
+}
+
+.agd-day[aria-pressed="true"] .agd-day-mon {
+  color: var(--color-on-brand);
+}
+
+.agd-day[aria-pressed="true"] .agd-day-load {
+  background: var(--color-on-brand);
+}
+
+/* ---- Horas ------------------------------------------------------------------ */
+.agd-times {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.agd-period-title {
+  margin: 0 0 var(--space-2xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.agd-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: var(--space-2xs);
+}
+
+.agd-slot {
+  padding: var(--space-2xs) var(--space-xs);
+  white-space: nowrap;
+  border: var(--border-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--color-surface) 70%, transparent);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-color var(--dur-fast) var(--ease-soft),
+    background-color var(--dur-base) var(--ease-tide),
+    transform var(--dur-base) var(--ease-expo);
+}
+
+.agd-slot:hover {
+  border-color: var(--palette-amber);
+  transform: translateY(-2px);
+}
+
+.agd-slot[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--gradient-cta);
+  color: var(--color-on-brand);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--glow-coral);
+}
+
+/* ===========================================================================
+   LA BITÁCORA
+   =========================================================================== */
+.agd-log {
+  position: relative;
+  padding: clamp(var(--space-md), 3vw, var(--space-lg));
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--color-surface) 88%, transparent);
+  box-shadow: var(--shadow-lg);
+  scroll-margin-top: var(--space-xl);
+}
+
+/* El filo de atardecer: la única línea de fuego de la página. */
+.agd-log::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--space-lg) auto;
+  height: var(--border-thick);
+  border-radius: var(--radius-pill);
+  background: var(--gradient-sunset);
+}
+
+.agd-log-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3xs) var(--space-sm);
+  margin-bottom: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.agd-log-route {
+  color: var(--color-eyebrow);
+}
+
+.agd-log-coords {
+  color: var(--color-text-subtle);
+}
+
+/* ---- El cronómetro ------------------------------------------------------- */
+.agd-clocks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-md);
+}
+
+.agd-clock {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2xs);
+  text-align: center;
+}
+
+.agd-dial {
+  width: clamp(3.75rem, 4.5vw + 1rem, 5rem);
+  height: auto;
+  overflow: visible;
+}
+
+.agd-dial-face {
+  fill: var(--color-surface-sunk);
+  stroke: var(--color-border-strong);
+  stroke-width: 1.5;
+}
+
+.agd-dial-ticks line {
+  stroke: var(--color-text-subtle);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.agd-hand {
+  stroke-linecap: round;
+  transform-box: view-box;
+  transform-origin: 32px 32px;
+  transition: transform var(--dur-slower) var(--ease-expo);
+}
+
+.agd-hand--h {
+  stroke: var(--color-heading);
+  stroke-width: 3;
+}
+
+.agd-hand--m {
+  stroke: var(--palette-amber);
+  stroke-width: 2;
+}
+
+.agd-dial-hub {
+  fill: var(--palette-amber);
+}
+
+/* Día o noche en ese puerto, a esa hora: el sol o la luna en la esfera. */
+.agd-dial-sun {
+  fill: var(--palette-amber);
+  transition: opacity var(--dur-base) var(--ease-soft);
+}
+
+.agd-dial-moon {
+  fill: var(--palette-foam);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-soft);
+}
+
+.agd-clock[data-daylight="night"] .agd-dial-sun {
+  opacity: 0;
+}
+
+.agd-clock[data-daylight="night"] .agd-dial-moon {
+  opacity: 1;
+}
+
+.agd-clock-cap {
+  display: grid;
+  gap: 0.125rem;
+  font-family: var(--font-mono);
+  line-height: var(--leading-snug);
+}
+
+.agd-clock-label {
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.agd-clock-time {
+  font-size: var(--text-sm);
+  color: var(--color-heading);
+}
+
+.agd-clock-day {
+  font-size: var(--text-2xs);
+  color: var(--color-text-subtle);
+}
+
+/* El reloj del visitante manda: es la hora que se está eligiendo. */
+.agd-clock[data-clock="you"] .agd-clock-time {
+  color: var(--palette-amber);
+}
+
+/* ---- Resumen --------------------------------------------------------------- */
+.agd-summary {
+  padding: var(--space-sm) 0;
+  border-block: var(--border-thin) dashed var(--color-border-strong);
+}
+
+.agd-summary-text {
+  margin: var(--space-3xs) 0 0;
+  display: grid;
+  gap: var(--space-3xs);
+  color: var(--color-text-muted);
+}
+
+.agd-summary-text strong {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  color: var(--color-heading);
+}
+
+.agd-summary-meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-text-subtle);
+}
+
+/* ---- Formulario ------------------------------------------------------------ */
+.agd-step-head--log {
+  margin-top: var(--space-md);
+}
+
+.agd-step-head--log .agd-step-title {
+  font-size: var(--text-lg);
+}
+
+.agd-form {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.agd-row {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+@media (min-width: 36rem) {
+  .agd-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* En la bitácora estrecha del escritorio intermedio, una columna. */
+@media (min-width: 62rem) and (max-width: 79.999rem) {
+  .agd-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.agd-field {
+  display: grid;
+  gap: var(--space-3xs);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.agd-lang .agd-seg {
+  justify-self: start;
+  margin-top: var(--space-3xs);
+}
+
+.agd-input {
+  width: 100%;
+  padding: var(--space-2xs) var(--space-xs);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in oklab, var(--color-surface-sunk) 72%, transparent);
+  color: var(--color-text);
+  font: inherit;
+  transition:
+    border-color var(--dur-fast) var(--ease-soft),
+    box-shadow var(--dur-base) var(--ease-tide);
+}
+
+.agd-input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.agd-input:hover {
+  border-color: var(--color-border-strong);
+}
+
+.agd-input:focus-visible {
+  outline: none;
+  border-color: var(--palette-amber);
+  box-shadow: 0 10px 30px -14px color-mix(in oklab, var(--palette-coral) 65%, transparent);
+}
+
+.agd-input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.agd-select {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+}
+
+.agd-select option {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.agd-textarea {
+  resize: vertical;
+  min-height: 5.5rem;
+}
+
+.agd-hp {
+  position: absolute;
+  left: -100vw;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.agd-turnstile:empty {
+  display: none;
+}
+
+.agd-error {
+  margin: 0;
+  padding: var(--space-xs) var(--space-sm);
+  border-left: var(--border-thick) solid var(--color-danger);
+  border-radius: var(--radius-xs);
+  background: color-mix(in oklab, var(--palette-ocaso) 14%, transparent);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.agd-error[hidden] {
+  display: none;
+}
+
+/* Del ancho del botón: el aviso responde al pasar sobre ÉL, no sobre la fila.
+   Un botón desactivado no recibe eventos, así que el que escucha el puntero
+   es este envoltorio. */
+.agd-actions {
+  position: relative;
+  width: fit-content;
+  margin-top: var(--space-2xs);
+}
+
+/* El aviso del envío desactivado: una etiqueta mono que asoma sobre el botón,
+   con su pico apuntándole. Solo existe mientras el envío está apagado. */
+.agd-tip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + var(--space-xs));
+  z-index: var(--z-raised);
+  max-width: min(18rem, 100%);
+  padding: var(--space-2xs) var(--space-xs);
+  border: var(--border-thin) solid var(--color-border-warm);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(var(--space-3xs));
+  transition:
+    opacity var(--dur-fast) var(--ease-soft),
+    transform var(--dur-base) var(--ease-expo);
+}
+
+.agd-tip::before {
+  content: "⌖ ";
+  color: var(--palette-amber);
+}
+
+.agd-tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: var(--space-lg);
+  border: var(--space-3xs) solid transparent;
+  border-top-color: var(--color-surface-raised);
+}
+
+.agd-actions:has(.cta:disabled):hover .agd-tip {
+  opacity: 1;
+  transform: none;
+}
+
+/* Con hora elegida no hay nada que avisar: fuera del árbol accesible. */
+.agd-actions:has(.cta:not(:disabled)) .agd-tip {
+  display: none;
+}
+
+.agd-consent {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+.agd-consent a {
+  color: var(--color-text-muted);
+}
+
+/* ---- Confirmación --------------------------------------------------------- */
+/* Con la reunión ya reservada, la carta queda en reposo: se ve, no se toca. */
+.agd-booker[data-booked] .agd-chart {
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease-soft);
+}
+
+.agd-done {
+  margin-top: var(--space-md);
+  outline: none;
+}
+
+.agd-done[hidden] {
+  display: none;
+}
+
+.agd-done-title {
+  margin: var(--space-2xs) 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-extrabold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tighter);
+  color: var(--color-heading);
+}
+
+.agd-done-body {
+  margin: 0 0 var(--space-md);
+  max-width: var(--measure-narrow);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.agd-done-links {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0 0 var(--space-lg);
+  padding: 0;
+  list-style: none;
+}
+
+.agd-done-links li {
+  display: grid;
+  gap: var(--space-3xs);
+}
+
+.agd-done-meet {
+  font-family: var(--font-mono);
+  font-size: var(--text-md);
+  color: var(--color-link);
+  overflow-wrap: anywhere;
+}
+
+.agd-done-ics {
+  justify-self: start;
+  display: inline-flex;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-sm);
+  border: var(--border-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background-image: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-heading);
+  transition: border-color var(--dur-fast) var(--ease-soft);
+}
+
+.agd-done-ics:hover,
+.agd-done-ics:focus-visible {
+  border-color: var(--palette-amber);
+}
+
+.agd-done-hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+.agd-again {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.agd-again:hover,
+.agd-again:focus-visible {
+  color: var(--palette-amber);
+}
+
+/* ---- Movimiento reducido: la postal fija ---------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .agd-tip,
+  .agd-hand,
+  .agd-day,
+  .agd-slot {
+    transition: none;
+  }
+
+  .agd-day:not(:disabled):hover,
+  .agd-slot:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,315 @@
+---
+/**
+ * Agenda (PÁGINA) — reservar una videollamada.
+ *
+ * La reunión une dos puertos: Cartagena de Indias y Madrid. La página es una
+ * CARTA (a babor, abierta sobre el mar: duración, zona horaria, el calendario
+ * y las horas) y una BITÁCORA (a estribor, la única tarjeta con casco: el
+ * cronómetro marino con la misma hora en tres relojes —tú, Cartagena, Madrid—,
+ * el resumen y los datos). El cronómetro es el instrumento que resolvió la
+ * longitud en el mar: aquí resuelve la diferencia horaria. Cada reloj dice
+ * además si en ese puerto es de día o de noche.
+ *
+ * Los huecos llegan de la API (agenda.ctgcode.com) en UTC; todo se pinta en la
+ * zona horaria del visitante (detectada, y cambiable). Días de la semana,
+ * meses y horas los formatea `Intl` en el idioma de la página.
+ *
+ * Sin JS no hay agenda que consultar: se avisa y se ofrece el formulario del
+ * pie. Turnstile (Cloudflare) se carga solo cuando hace falta.
+ */
+import Layout from "../../../layouts/Layout.astro";
+import Navbar from "../../global/Navbar/Navbar.astro";
+import Footer from "../../global/Footer/Footer.astro";
+import LangNotice from "../../global/LangNotice/LangNotice.astro";
+import CTA from "../../ui/CTA/CTA.astro";
+import Seascape from "../../backdrop/Seascape/Seascape.astro";
+import ViewHero from "../../sections/ViewHero/ViewHero.astro";
+import { locales, localizedPath } from "../../../data/i18n";
+import { siteConfig } from "../../../data/site";
+import "./Agenda.css";
+
+interface Props {
+  lang: keyof typeof locales;
+}
+
+const { lang } = Astro.props;
+const t = locales[lang].agenda;
+const privacyHref = localizedPath(lang, locales[lang].footer.privacySlug);
+const [consentPre, consentPost = ""] = t.form.consent.split("{privacy}");
+
+/* Lo que el script necesita: la API, la clave pública de Turnstile y los
+   textos que se pintan en el cliente. Viaja como JSON (no como atributos). */
+const config = {
+  api: siteConfig.agenda.api,
+  siteKey: siteConfig.agenda.turnstileSiteKey,
+  lang,
+  t: {
+    status: t.status,
+    periods: t.periods,
+    clocks: t.clocks,
+    summary: t.summary,
+    errors: t.errors,
+    success: t.success,
+    submit: t.form.submit,
+    submitting: t.form.submitting,
+    minutes: t.duration.minutes,
+    detected: t.timezone.detected,
+  },
+};
+
+/* Los tres relojes del cronómetro. `you` toma la zona del visitante en JS. */
+const clocks = [
+  { key: "you", label: t.clocks.you, tz: "" },
+  { key: "ctg", label: t.clocks.cartagena, tz: "America/Bogota" },
+  { key: "mad", label: t.clocks.madrid, tz: "Europe/Madrid" },
+];
+---
+
+<Layout
+  title={`${t.seoTitle} — CTG Code`}
+  description={t.metaDescription}
+  pageName="agenda"
+  lang={lang}
+>
+  <Navbar lang={lang} pageName="agenda" />
+
+  <main id="main" class="agd">
+    <Seascape variant="full" />
+
+    <ViewHero
+      lang={lang}
+      crumb={t.metaTitle}
+      eyebrow={t.eyebrow}
+      title={t.title}
+      titleMark={t.titleMark}
+      lead={t.lead}
+      manifest={t.manifest}
+    />
+
+    <section class="agd-booker" aria-label={t.seoTitle} data-agenda>
+      <div class="agd-wrap">
+        <noscript>
+          <p class="agd-noscript">{t.errors.unavailable} {t.errors.fallback}</p>
+        </noscript>
+
+        <div class="agd-grid">
+          <!-- ══ LA CARTA — a babor, abierta sobre el mar ════════════════ -->
+          <div class="agd-chart">
+            <div class="agd-controls">
+              <fieldset class="agd-duration">
+                <legend class="agd-label">{t.duration.label}</legend>
+                <div class="agd-seg">
+                  {
+                    [30, 60].map((d, i) => (
+                      <label class="agd-seg-opt">
+                        <input
+                          class="agd-sr"
+                          type="radio"
+                          name="agd-duration"
+                          value={d}
+                          checked={i === 0}
+                          data-duration
+                        />
+                        <span>
+                          {d} {t.duration.minutes}
+                        </span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+
+              <label class="agd-tz">
+                <span class="agd-label">{t.timezone.label}</span>
+                <select class="agd-input agd-select" data-tz></select>
+              </label>
+            </div>
+
+            <!-- 01 · EL DÍA -->
+            <section id="agenda-day" class="agd-step" aria-labelledby="agd-day-title">
+              <header class="agd-step-head">
+                <span class="agd-step-idx" aria-hidden="true">{t.steps.day.idx}</span>
+                <h2 id="agd-day-title" class="agd-step-title">{t.steps.day.title}</h2>
+                <p class="agd-step-hint">{t.steps.day.hint}</p>
+              </header>
+
+              <div class="agd-cal">
+                <div class="agd-cal-week" aria-hidden="true" data-weekdays></div>
+                <div class="agd-cal-grid" role="group" aria-labelledby="agd-day-title" data-days></div>
+              </div>
+              <p class="agd-status" role="status" data-day-status>{t.status.loading}</p>
+            </section>
+
+            <!-- 02 · LA HORA -->
+            <section id="agenda-time" class="agd-step" aria-labelledby="agd-time-title">
+              <header class="agd-step-head">
+                <span class="agd-step-idx" aria-hidden="true">{t.steps.time.idx}</span>
+                <h2 id="agd-time-title" class="agd-step-title">{t.steps.time.title}</h2>
+                <p class="agd-step-hint" data-time-hint>{t.steps.time.hint}</p>
+              </header>
+
+              <div class="agd-times" data-times></div>
+              <p class="agd-status" role="status" data-time-status>{t.status.pickDay}</p>
+            </section>
+          </div>
+
+          <!-- ══ LA BITÁCORA — a estribor ═══════════════════════════════ -->
+          <aside id="agenda-details" class="agd-log" aria-labelledby="agd-details-title">
+            <div class="agd-log-head" aria-hidden="true">
+              <span class="agd-log-route">{t.route}</span>
+              <span class="agd-log-coords">10.4236° N · 75.5518° W ⇄ 40.4168° N · 3.7038° W</span>
+            </div>
+
+            <!-- El cronómetro: la misma hora en tres relojes. -->
+            <div class="agd-clocks" data-clocks>
+              {
+                clocks.map((c) => (
+                  <figure class="agd-clock" data-clock={c.key} data-tz={c.tz} data-daylight="day">
+                    <svg class="agd-dial" viewBox="0 0 64 64" aria-hidden="true">
+                      <circle class="agd-dial-face" cx="32" cy="32" r="29" />
+                      <g class="agd-dial-ticks">
+                        {Array.from({ length: 12 }).map((_, i) => (
+                          <line
+                            x1="32"
+                            y1="5"
+                            x2="32"
+                            y2={i % 3 === 0 ? "10" : "8"}
+                            transform={`rotate(${i * 30} 32 32)`}
+                          />
+                        ))}
+                      </g>
+                      <circle class="agd-dial-sun" cx="32" cy="45" r="3.2" />
+                      <path class="agd-dial-moon" d="M33.6 41.6a3.6 3.6 0 1 0 0 6.8a2.9 2.9 0 1 1 0-6.8z" />
+                      <line class="agd-hand agd-hand--h" x1="32" y1="32" x2="32" y2="18" />
+                      <line class="agd-hand agd-hand--m" x1="32" y1="32" x2="32" y2="10" />
+                      <circle class="agd-dial-hub" cx="32" cy="32" r="2.2" />
+                    </svg>
+                    <figcaption class="agd-clock-cap">
+                      <span class="agd-clock-label">{c.label}</span>
+                      <span class="agd-clock-time" data-clock-time>--:--</span>
+                      <span class="agd-clock-day" data-clock-day>{t.clocks.now}</span>
+                    </figcaption>
+                  </figure>
+                ))
+              }
+            </div>
+
+            <div class="agd-summary" data-summary>
+              <p class="agd-label">{t.summary.label}</p>
+              <p class="agd-summary-text" data-summary-text aria-live="polite">{t.summary.empty}</p>
+            </div>
+
+            <div data-form-wrap>
+              <header class="agd-step-head agd-step-head--log">
+                <span class="agd-step-idx" aria-hidden="true">{t.steps.details.idx}</span>
+                <h2 id="agd-details-title" class="agd-step-title">{t.steps.details.title}</h2>
+                <p class="agd-step-hint">{t.steps.details.hint}</p>
+              </header>
+
+              <form class="agd-form" data-form>
+                <div class="agd-row">
+                  <label class="agd-field">
+                    <span class="agd-label">{t.form.name}</span>
+                    <input class="agd-input" type="text" name="name" autocomplete="name"
+                      placeholder={t.form.namePlaceholder} required minlength="2" maxlength="120" />
+                  </label>
+                  <label class="agd-field">
+                    <span class="agd-label">{t.form.email}</span>
+                    <input class="agd-input" type="email" name="email" autocomplete="email"
+                      placeholder={t.form.emailPlaceholder} required maxlength="254" />
+                  </label>
+                </div>
+
+                <div class="agd-row">
+                  <label class="agd-field">
+                    <span class="agd-label">{t.form.company} <em class="agd-optional">· {t.form.optional}</em></span>
+                    <input class="agd-input" type="text" name="company" autocomplete="organization"
+                      placeholder={t.form.companyPlaceholder} maxlength="160" />
+                  </label>
+                  <label class="agd-field">
+                    <span class="agd-label">{t.form.phone} <em class="agd-optional">· {t.form.optional}</em></span>
+                    <input class="agd-input" type="tel" name="phone" autocomplete="tel"
+                      placeholder={t.form.phonePlaceholder} maxlength="40" />
+                  </label>
+                </div>
+
+                <fieldset class="agd-field agd-lang">
+                  <legend class="agd-label">{t.form.language}</legend>
+                  <div class="agd-seg">
+                    <label class="agd-seg-opt">
+                      <input class="agd-sr" type="radio" name="meeting_language" value="es" checked={lang === "es"} />
+                      <span>{t.form.languageEs}</span>
+                    </label>
+                    <label class="agd-seg-opt">
+                      <input class="agd-sr" type="radio" name="meeting_language" value="en" checked={lang === "en"} />
+                      <span>{t.form.languageEn}</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <label class="agd-field">
+                  <span class="agd-label">{t.form.topic} <em class="agd-optional">· {t.form.optional}</em></span>
+                  <textarea class="agd-input agd-textarea" name="topic" rows="3" maxlength="2000"
+                    placeholder={t.form.topicPlaceholder}></textarea>
+                </label>
+
+                <!-- Trampa para bots: un humano no la ve ni la rellena. -->
+                <div class="agd-hp" aria-hidden="true">
+                  <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+                </div>
+
+                <div class="agd-turnstile" data-turnstile></div>
+
+                <p class="agd-error" role="alert" data-error hidden></p>
+
+                <div class="agd-actions">
+                  <CTA type="submit" data-submit disabled aria-describedby="agd-submit-tip">{t.form.submit}</CTA>
+                  <!-- Aviso al pasar sobre el envío desactivado: qué falta. -->
+                  <span id="agd-submit-tip" class="agd-tip" role="tooltip">{t.status.pickTime}</span>
+                </div>
+
+                <p class="agd-consent">
+                  {consentPre}<a href={privacyHref}>{t.form.privacyLink}</a>{consentPost}
+                </p>
+              </form>
+            </div>
+
+            <!-- La confirmación: sustituye al formulario. -->
+            <div class="agd-done" data-done tabindex="-1" hidden>
+              <p class="eyebrow agd-done-eyebrow">{t.success.eyebrow}</p>
+              <h2 class="agd-done-title">{t.success.title}</h2>
+              <p class="agd-done-body" data-done-body></p>
+              <ul class="agd-done-links" role="list">
+                <li>
+                  <span class="agd-label">{t.success.meet}</span>
+                  <a class="agd-done-meet" data-done-meet href="#" target="_blank" rel="noopener noreferrer"></a>
+                </li>
+                <li>
+                  <a class="agd-done-ics" data-done-ics href="#" download>
+                    <span aria-hidden="true">↓</span> {t.success.ics}
+                  </a>
+                  <span class="agd-done-hint">{t.success.icsHint}</span>
+                </li>
+              </ul>
+              <button type="button" class="agd-again" data-again>
+                <span aria-hidden="true">↺</span> {t.success.again}
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer lang={lang} />
+
+  <LangNotice lang={lang} />
+
+  <script type="application/json" id="agd-config" is:inline set:html={JSON.stringify(config)} />
+</Layout>
+
+<script>
+  import { initAgenda } from "./agenda-client";
+
+  initAgenda();
+</script>

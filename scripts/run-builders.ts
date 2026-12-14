@@ -3,6 +3,7 @@ import { buildHomeOG } from './builders/home-og';
 import { buildLegalOG } from './builders/legal-og';
 import { buildProjectsOG } from './builders/projects-og';
 import { buildServicesOG } from './builders/services-og';
+import { buildAgendaOG } from './builders/agenda-og';
 import { buildTemplatesOG } from './builders/templates-og';
 
 async function main() {
@@ -16,6 +17,7 @@ async function main() {
         await buildHomeOG(builder);
         await buildProjectsOG(builder);
         await buildServicesOG(builder);
+        await buildAgendaOG(builder);
         await buildTemplatesOG(builder);
         await buildLegalOG(builder);
 

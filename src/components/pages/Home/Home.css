@@ -120,6 +120,53 @@ main {
   gap: var(--space-md) var(--space-lg);
 }
 
+/* La agenda: el segundo mando del hero. Hueco (sin relleno) para no competir
+   con el CTA de fuego; un cronómetro cuyas agujas avanzan al pasar. */
+.hhero-meet {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-xs) var(--space-md);
+  border: var(--border-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--color-surface-sunk) 45%, transparent);
+  background-image: none; /* neutraliza el subrayado global de <a> */
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  color: var(--color-heading);
+  user-select: none;
+  transition:
+    border-color var(--dur-fast) var(--ease-soft),
+    transform var(--dur-base) var(--ease-expo);
+}
+
+.hhero-meet-dial {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--palette-amber);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hhero-meet-hands {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: transform var(--dur-slower) var(--ease-expo);
+}
+
+.hhero-meet:hover,
+.hhero-meet:focus-visible {
+  border-color: var(--palette-amber);
+  transform: translateY(-2px);
+}
+
+.hhero-meet:hover .hhero-meet-hands,
+.hhero-meet:focus-visible .hhero-meet-hands {
+  transform: rotate(90deg);
+}
+
 .hhero-more {
   background-image: none; /* neutraliza el subrayado global de <a> */
   font-family: var(--font-mono);
@@ -144,6 +191,18 @@ main {
   .hhero-mark,
   .hhero-caret {
     animation: none;
+  }
+
+  .hhero-meet,
+  .hhero-meet-hands {
+    transition: none;
+  }
+
+  .hhero-meet:hover,
+  .hhero-meet:focus-visible,
+  .hhero-meet:hover .hhero-meet-hands,
+  .hhero-meet:focus-visible .hhero-meet-hands {
+    transform: none;
   }
 }
 

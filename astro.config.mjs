@@ -76,6 +76,7 @@ const routePageNames = [
   "terms",
   "projects",
   "services",
+  "agenda",
   "template-local-business",
   "template-professional-services",
   "template-startup-product",

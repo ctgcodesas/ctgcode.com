@@ -555,6 +555,95 @@ export type LocaleSchema = {
         privacy: LegalDocument;
         terms: LegalDocument;
     };
+    /**
+     * La página de AGENDA (`/agenda/` y `/en/agenda/`): reservar una
+     * videollamada. Los huecos vienen de la API (agenda.ctgcode.com) en UTC y
+     * se pintan en la hora local del visitante; los días de la semana y los
+     * meses los pone `Intl`, no estos textos.
+     */
+    agenda: {
+        /** Slug real de la página (igual en ambos idiomas). */
+        slug: string;
+        /** Texto del botón del hero del inicio. */
+        heroCta: string;
+        /** Miga de pan visible (corta). */
+        metaTitle: string;
+        /** Lo que va en el `<title>` (con la palabra clave delante). */
+        seoTitle: string;
+        metaDescription: string;
+        eyebrow: string;
+        title: string;
+        /** Trozo del título que recibe el acento (gradiente de atardecer). */
+        titleMark: string;
+        lead: string;
+        /** Índice de la portada: los tres pasos de la reserva. */
+        manifest: { idx: string; label: string; href: string }[];
+        /** Rótulo mono de la ruta entre los dos puertos (cabecera de la bitácora). */
+        route: string;
+        steps: {
+            day: { idx: string; title: string; hint: string };
+            time: { idx: string; title: string; hint: string };
+            details: { idx: string; title: string; hint: string };
+        };
+        duration: { label: string; minutes: string };
+        timezone: { label: string; detected: string };
+        /** Franjas del día para agrupar los huecos (hora local del visitante). */
+        periods: { morning: string; afternoon: string; evening: string };
+        status: {
+            loading: string;
+            empty: string;
+            pickDay: string;
+            pickTime: string;
+            /** Accesible: «{n} huecos libres». */
+            slotsAvailable: string;
+            noneAvailable: string;
+        };
+        /** El cronómetro marino: la misma hora en los tres relojes. */
+        clocks: { you: string; cartagena: string; madrid: string; now: string };
+        summary: { label: string; empty: string; meet: string; change: string };
+        form: {
+            name: string;
+            namePlaceholder: string;
+            email: string;
+            emailPlaceholder: string;
+            company: string;
+            companyPlaceholder: string;
+            phone: string;
+            phonePlaceholder: string;
+            language: string;
+            languageEs: string;
+            languageEn: string;
+            topic: string;
+            topicPlaceholder: string;
+            optional: string;
+            submit: string;
+            submitting: string;
+            /** Nota de privacidad junto al envío; `{privacy}` es el enlace. */
+            consent: string;
+            privacyLink: string;
+        };
+        errors: {
+            slotTaken: string;
+            captcha: string;
+            captchaPending: string;
+            invalid: string;
+            rateLimited: string;
+            unavailable: string;
+            network: string;
+            /** Salida humana cuando la agenda falla: el formulario del pie. */
+            fallback: string;
+        };
+        success: {
+            eyebrow: string;
+            title: string;
+            /** `{email}` = correo del cliente. */
+            body: string;
+            meet: string;
+            ics: string;
+            icsHint: string;
+            again: string;
+        };
+    };
     notFound: {
         status: string;
         title: string;
@@ -671,6 +760,8 @@ export function pageSlug(
             return locales[lang].projects.indexSlug;
         case 'services':
             return locales[lang].services.indexSlug;
+        case 'agenda':
+            return locales[lang].agenda.slug;
         // Las tres páginas de plantillas. Sin estos casos el `default` de abajo
         // devolvería el pageName tal cual y las canónicas apuntarían a
         // /template-local-business/, que no existe.

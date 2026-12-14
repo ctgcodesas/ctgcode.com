@@ -12,6 +12,7 @@ El proyecto está estructurado utilizando herramientas de última generación pa
 
 - **Framework Principal:** [Astro](https://astro.build/) (Aprovechando su arquitectura nativa orientada a la Generación de Sitios Estáticos — SSG).
 - **Estilos y UI:** CSS Vanilla / Componentes estilizados nativos (Enfoque limpio y estructurado sin dependencias de frameworks utilitarios externos).
+- **Agenda de videollamadas:** la página `/agenda/` consume una API propia en `https://agenda.ctgcode.com` (FastAPI en VPS, repositorio aparte) que crea la cita en Google Calendar con Google Meet; protegida con Cloudflare Turnstile.
 - **Gestor de Paquetes:** [Bun](https://bun.sh/) (Runtime JavaScript ultrarrápido con gestor de paquetes integrado, optimizado para máximo rendimiento).
 
 ---

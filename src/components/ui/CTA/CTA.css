@@ -187,6 +187,43 @@
   will-change: filter;
 }
 
+/* ---- Desactivado ------------------------------------------------------------
+   `<button disabled>` (o `aria-disabled="true"` en un enlace): se apaga el
+   fuego —sin órbita, sin faro, sin brasa ni aire caliente— y no rompe el molde
+   al pasar. Si hace falta explicar QUÉ falta, lo pone quien lo usa (la agenda
+   lleva su propio aviso al lado). */
+.cta:disabled,
+.cta[aria-disabled="true"] {
+  cursor: not-allowed;
+  filter: grayscale(0.85);
+  opacity: 0.5;
+  animation: none;
+}
+
+.cta:disabled::before,
+.cta:disabled::after,
+.cta[aria-disabled="true"]::before,
+.cta[aria-disabled="true"]::after {
+  animation: none;
+  opacity: 0;
+}
+
+.cta:disabled:hover,
+.cta:disabled:active,
+.cta[aria-disabled="true"]:hover,
+.cta[aria-disabled="true"]:focus-visible,
+.cta[aria-disabled="true"]:active {
+  transform: none;
+  border-radius: var(--radius-pill);
+  box-shadow: none;
+}
+
+.cta:disabled:hover .cta-label,
+.cta[aria-disabled="true"]:hover .cta-label,
+.cta[aria-disabled="true"]:focus-visible .cta-label {
+  filter: none;
+}
+
 /* Las defs del filtro no ocupan sitio ni participan del flex */
 .cta-defs {
   position: absolute;

@@ -1057,3 +1057,21 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 
 - `buildSchema` en `src/data/schema.ts` evalúa `pageName === 'home' && lang === defaultLang` antes de incluir `website(lang)` en `@graph`; la referencia `isPartOf: { '@id': SITE_ID }` en cada `WebPage` no cambia.
 - `Organization.legalName` conserva `"CTG Code SAS"` como dato societario de la entidad.
+
+## [1.1.0] - 2026-12-14
+
+### Añadido
+
+- **Página de agenda (`/agenda/` y `/en/agenda/`).** Reserva de videollamadas con CTG Code. Los huecos salen del calendario real de la empresa y se muestran en la **hora local del visitante** (zona detectada y cambiable). Se atiende de lunes a viernes de 9:00 a 18:00 en Madrid y en Bogotá; el visitante elige 30 o 60 minutos.
+- **El cronómetro de tres relojes.** La hora elegida se ve a la vez en tu zona, en Cartagena y en Madrid, y cada esfera indica con un sol o una luna si en ese puerto es de día o de noche.
+- **Confirmación con Google Meet y `.ics`.** Al reservar, el visitante recibe la invitación de Google Calendar con el enlace de Meet, y la página ofrece además un `.ics` descargable para Outlook, Apple Calendar u otros.
+- **Botón «Agendar videollamada» en el hero del inicio** (EN: «Book a video call»), junto al CTA principal.
+
+### Técnico
+
+- Patrón de página nueva completo: `pageSlug('agenda')`, sección `agenda` en `LocaleSchema` y en ambos locales, ruta en `astro.config.mjs` (sitemap con hreflang) y builder OG `scripts/builders/agenda-og.ts`.
+- El comportamiento vive en `components/pages/Agenda/agenda-client.ts`, co-ubicado con el componente. Los textos del cliente viajan como JSON (`#agd-config`) desde los locales.
+- La API vive en un backend propio (`https://agenda.ctgcode.com`, FastAPI en el VPS) y la protege Cloudflare Turnstile. El script de Turnstile solo se carga al elegir hora o al entrar en el formulario. `siteConfig.agenda` guarda la URL y la clave **pública** del widget.
+- CSP: `connect-src` admite `agenda.ctgcode.com` y `challenges.cloudflare.com`; `script-src` y `frame-src` admiten `challenges.cloudflare.com`.
+- La reserva dispara `generate_lead` con `form_name: "agenda"` (gtag), igual que el formulario de contacto.
+- El CTA estrena un estado **desactivado** (`<button disabled>`, o `aria-disabled="true"` en un enlace): en gris, sin órbita, faro ni aire caliente, y sin romper el molde al pasar. En la agenda lo lleva el envío mientras no hay hora elegida, con un aviso al pasar el puntero («Elige una hora para continuar»).
