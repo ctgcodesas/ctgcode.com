@@ -2,19 +2,12 @@
 /**
  * MeetFab — el acceso flotante a la agenda.
  *
- * Dos comportamientos según la página:
- *  - Con ancla (`[data-meet-anchor]`, el botón «Agendar videollamada» del hero
- *    de Inicio): el flotante no existe mientras el ancla se ve. Cuando el ancla
- *    sale por arriba, el flotante NACE en su sitio —desplegado, igual que el
- *    botón— y viaja a la esquina plegándose hasta quedar en el cronómetro. Al
- *    volver arriba hace el viaje inverso persiguiendo la posición REAL del
- *    ancla en cada fotograma, y se la devuelve sin salto.
- *  - Sin ancla (el resto de páginas): no hay un lugar «original» del botón,
- *    así que vive directamente en la esquina, plegado.
- *
- * Plegado muestra solo el cronómetro con un pulso de faro; al pasar o enfocar
- * se despliega la etiqueta. Con movimiento reducido no vuela: aparece y
- * desaparece en su esquina.
+ * Vive plegado en la esquina inferior derecha (solo el cronómetro, con un
+ * pulso de faro); al pasar o enfocar despliega la etiqueta.
+ *  - En Inicio hay un botón «original» (`[data-meet-anchor]`, el del hero): el
+ *    flotante solo aparece cuando ese botón ha salido por arriba, y se apaga
+ *    cuando vuelve, para que nunca haya dos a la vez.
+ *  - En el resto de páginas está siempre.
  *
  * No se monta en la propia agenda (lo decide el Footer).
  */
@@ -44,191 +37,29 @@ const t = locales[lang].agenda;
 <script>
   const wrap = document.querySelector<HTMLElement>("[data-meetfab]");
   const anchor = document.querySelector<HTMLElement>("[data-meet-anchor]");
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   if (wrap) {
     const btn = wrap.querySelector<HTMLAnchorElement>(".meetfab-btn")!;
-    const FLIGHT = 640; // ms
-    let raf = 0;
-
-    // cubic-bezier(0.5, 0, 0.2, 1): arranca despacio y se posa suave, para que
-    // el viaje se lea. Resuelta en JS porque el destino se mueve y hay que
-    // animar a mano.
-    const ease = (() => {
-      const [x1, y1, x2, y2] = [0.5, 0, 0.2, 1];
-      const A = (a: number, b: number) => 1 - 3 * b + 3 * a;
-      const B = (a: number, b: number) => 3 * b - 6 * a;
-      const C = (a: number) => 3 * a;
-      const calc = (t: number, a: number, b: number) => ((A(a, b) * t + B(a, b)) * t + C(a)) * t;
-      const slope = (t: number, a: number, b: number) => 3 * A(a, b) * t * t + 2 * B(a, b) * t + C(a);
-      return (x: number) => {
-        let t = x;
-        for (let i = 0; i < 6; i++) {
-          const s = slope(t, x1, x2);
-          if (!s) break;
-          t -= (calc(t, x1, x2) - x) / s;
-        }
-        return calc(t, y1, y2);
-      };
-    })();
-
-    const center = (el: Element) => {
-      const r = el.getBoundingClientRect();
-      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    const setVisible = (visible: boolean) => {
+      wrap.dataset.state = visible ? "visible" : "hidden";
+      // Oculto queda fuera del teclado y del lector de pantalla.
+      wrap.toggleAttribute("inert", !visible);
     };
-    const place = (x: number, y: number) => {
-      wrap.style.transform = `translate(${x}px, ${y}px)`;
-    };
-    let guard = 0;
-    const stop = () => {
-      if (raf) cancelAnimationFrame(raf);
-      window.clearTimeout(guard);
-      raf = 0;
-    };
-    /** Aplica un cambio de clases/estilos sin transiciones y fuerza el pintado. */
-    const instant = (fn: () => void) => {
-      wrap.classList.add("is-instant");
-      fn();
-      void wrap.offsetWidth;
-      wrap.classList.remove("is-instant");
-    };
-    /** Centro del flotante en reposo (sin desplazar) en un estado dado. */
-    const restCenter = (open: boolean) => {
-      let c = { x: 0, y: 0 };
-      instant(() => {
-        wrap.classList.toggle("is-open", open);
-        wrap.style.transform = "none";
-        c = center(wrap);
-      });
-      return c;
-    };
-
-    /** Vuela desde `from` hacia un destino que puede moverse en cada fotograma. */
-    const fly = (from: { x: number; y: number }, target: () => { x: number; y: number }, done?: () => void) => {
-      stop();
-      let t0 = 0;
-      const frame = (now: number) => {
-        if (!t0) t0 = now;
-        const p = Math.min(1, (now - t0) / FLIGHT);
-        const e = ease(p);
-        const to = target();
-        place(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e);
-        if (p < 1) raf = requestAnimationFrame(frame);
-        else {
-          raf = 0;
-          done?.();
-        }
-      };
-      raf = requestAnimationFrame(frame);
-      // Red de seguridad: si el navegador congela los fotogramas (pestaña en
-      // segundo plano, ahorro de energía), el vuelo se cierra igual en su
-      // destino y el botón nunca queda a medio camino.
-      guard = window.setTimeout(() => {
-        if (!raf) return;
-        stop();
-        const to = target();
-        place(to.x, to.y);
-        done?.();
-      }, FLIGHT + 200);
-    };
-
-    const setState = (state: "hidden" | "visible") => {
-      wrap.dataset.state = state;
-      wrap.toggleAttribute("inert", state === "hidden");
-    };
-    setState("hidden");
-
-    const showAnchor = (show: boolean) => {
-      if (!anchor) return;
-      anchor.classList.toggle("is-handed-off", !show);
-      anchor.toggleAttribute("inert", !show);
-    };
-
-    /** El ancla se va: el flotante nace sobre ella y viaja a la esquina. */
-    const launch = () => {
-      stop();
-      setState("visible");
-      if (!anchor || reduce.matches) {
-        showAnchor(false);
-        instant(() => {
-          wrap.classList.remove("is-open");
-          wrap.style.transform = "none";
-        });
-        return;
-      }
-      const base = restCenter(true);
-      const a = center(anchor);
-      const start = { x: a.x - base.x, y: a.y - base.y };
-      instant(() => place(start.x, start.y));
-      showAnchor(false);
-      // Se pliega (transición CSS de la etiqueta) mientras vuela a la esquina.
-      wrap.classList.remove("is-open");
-      fly(start, () => ({ x: 0, y: 0 }));
-    };
-
-    /** Vuelta: persigue la posición real del ancla y se la devuelve. */
-    const land = () => {
-      stop();
-      if (!anchor || reduce.matches) {
-        setState("hidden");
-        showAnchor(true);
-        return;
-      }
-      const base = restCenter(true);
-      instant(() => {
-        wrap.classList.remove("is-open");
-        place(0, 0);
-      });
-      wrap.classList.add("is-open");
-      fly(
-        { x: 0, y: 0 },
-        () => {
-          const a = center(anchor);
-          return { x: a.x - base.x, y: a.y - base.y };
-        },
-        () => {
-          // Relevo cruzado: el botón del hero reaparece mientras el flotante se
-          // desvanece justo encima de él.
-          showAnchor(true);
-          setState("hidden");
-          window.setTimeout(() => {
-            if (wrap.dataset.state !== "hidden") return;
-            instant(() => {
-              wrap.classList.remove("is-open");
-              wrap.style.transform = "none";
-            });
-          }, 260);
-        },
-      );
-    };
+    setVisible(false);
 
     if (anchor && "IntersectionObserver" in window) {
-      // El ancla «se ha ido» cuando pasa bajo la navbar, no al tocar el borde.
+      // El botón del hero «se ha ido» cuando pasa bajo la navbar por arriba.
       const nav = document.querySelector<HTMLElement>(".site-header, header");
       const top = Math.round(nav?.getBoundingClientRect().height ?? 72);
-      let visible: boolean | null = null;
       new IntersectionObserver(
         ([entry]) => {
-          // Solo cuenta cuando sale por ARRIBA (al bajar por la página).
           const gone = !entry.isIntersecting && entry.boundingClientRect.top < top;
-          const inView = !gone;
-          if (inView === visible) return;
-          if (visible === null) {
-            // Primer informe: estado de reposo, sin animar.
-            visible = inView;
-            showAnchor(inView);
-            setState(inView ? "hidden" : "visible");
-            return;
-          }
-          visible = inView;
-          if (inView) land();
-          else launch();
+          setVisible(gone);
         },
         { rootMargin: `-${top}px 0px 0px 0px` },
       ).observe(anchor);
     } else {
-      // Sin ancla: el botón vive en la esquina desde el principio.
-      window.setTimeout(() => setState("visible"), 600);
+      window.setTimeout(() => setVisible(true), 600);
     }
 
     // El foco por teclado despliega la etiqueta (y el hover, en CSS).

@@ -1144,3 +1144,14 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 
 - El vuelo se anima con `requestAnimationFrame` (el destino de la vuelta se mueve con el scroll) y una red de seguridad lo cierra en su destino si el navegador congela los fotogramas. Oculto, el flotante es `inert`: fuera del teclado y del lector de pantalla.
 - El `Footer` recibe `pageName` (como la Navbar) para el enlace de idioma y para no montar el flotante en la agenda.
+
+## [1.2.1] - 2026-12-14
+
+### Cambiado
+
+- **El acceso flotante a la agenda ya no vuela.** En Inicio, el viaje del botón del hero a la esquina (y de vuelta) no resultaba fluido, así que se retira: el flotante simplemente aparece plegado en su esquina cuando el botón del hero sale por arriba y se apaga cuando vuelve. El botón del hero ya no se oculta. En el resto de páginas no cambia nada.
+
+### Técnico
+
+- `MeetFab` se reduce a un `IntersectionObserver` que alterna su visibilidad: fuera la animación por `requestAnimationFrame`, la curva cúbica, la red de seguridad y los estados de relevo (`is-open`, `is-instant`, `.hhero-meet.is-handed-off`).
+- El flotante deja de usar `backdrop-filter` (fondo al 92 %, que se lee igual y pinta menos).

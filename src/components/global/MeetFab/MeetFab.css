@@ -12,17 +12,12 @@
   bottom: var(--content-padding);
   /* Por debajo del banner de cookies y de los avisos: nunca los tapa. */
   z-index: var(--z-overlay);
-  transition: opacity var(--dur-base) var(--ease-soft);
+  transition: opacity var(--dur-base) var(--ease-tide);
 }
 
 .meetfab[data-state="hidden"] {
   opacity: 0;
   pointer-events: none;
-}
-
-.meetfab.is-instant,
-.meetfab.is-instant * {
-  transition: none !important;
 }
 
 .meetfab-btn {
@@ -33,17 +28,16 @@
   padding: 0 var(--space-xs);
   border: var(--border-thin) solid var(--color-border-strong);
   border-radius: var(--radius-pill);
-  background: color-mix(in oklab, var(--color-surface-sunk) 82%, transparent);
+  background: color-mix(in oklab, var(--color-surface-sunk) 92%, transparent);
   background-image: none; /* neutraliza el subrayado global de <a> */
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
   box-shadow: var(--shadow-lg);
   font-family: var(--font-display);
   font-weight: var(--weight-semibold);
   color: var(--color-heading);
   white-space: nowrap;
   user-select: none;
-  transition: border-color var(--dur-fast) var(--ease-soft);
+  transition:
+    border-color var(--dur-fast) var(--ease-soft);
 }
 
 /* El pulso de faro: un anillo ámbar que se expande y se apaga. Solo plegado y
@@ -100,12 +94,11 @@
   overflow: hidden;
   opacity: 0;
   transition:
-    max-width var(--dur-slow) var(--ease-expo),
-    opacity var(--dur-base) var(--ease-soft),
-    padding var(--dur-slow) var(--ease-expo);
+    max-width var(--dur-slow) var(--ease-tide),
+    opacity var(--dur-base) var(--ease-tide),
+    padding var(--dur-slow) var(--ease-tide);
 }
 
-.meetfab.is-open .meetfab-label,
 .meetfab:hover .meetfab-label,
 .meetfab.is-focus .meetfab-label {
   max-width: 16rem;
@@ -113,7 +106,6 @@
   opacity: 1;
 }
 
-.meetfab.is-open .meetfab-btn::before,
 .meetfab:hover .meetfab-btn::before,
 .meetfab.is-focus .meetfab-btn::before {
   animation: none;
@@ -130,8 +122,7 @@
   transform: rotate(90deg);
 }
 
-/* Movimiento reducido: la «postal» — el botón quieto en su esquina, sin pulso
-   ni agujas que giren; solo aparece y desaparece. */
+/* Movimiento reducido: la «postal» — sin pulso ni agujas que giren. */
 @media (prefers-reduced-motion: reduce) {
   .meetfab-btn::before {
     animation: none;
