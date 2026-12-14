@@ -1166,3 +1166,9 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 
 - Nueva Pages Function `functions/404.ts`: toma el `404.html` publicado (`env.ASSETS`) y lo devuelve con estado 404 y `Cache-Control: no-store`; atiende también `HEAD`.
 - `public/_routes.json` limita el Worker a `/404`. Sin él, wrangler enrutaría todo el sitio por la función; así el resto sigue sirviéndose como estático, sin invocaciones.
+
+## [1.2.3] - 2026-12-14
+
+### Corregido
+
+- **Metadescripciones demasiado largas** (Bing avisa a partir de 160 caracteres): se acortan la de la agenda (ES 168 → 148, EN 159 → 137) y la de la política de privacidad (ES 197 → 138, EN 178 → 141), sin perder lo que dicen. Todas las páginas del sitemap quedan en 160 o menos.

@@ -1101,7 +1101,7 @@ const en: LocaleSchema = {
         privacy: {
             title: 'Privacy Policy',
             summary:
-                'How CTG Code collects, uses and protects your personal data under Colombian Law 1581 of 2012 and, for people in the European Union, the General Data Protection Regulation (GDPR).',
+                'How CTG Code collects, uses and protects your personal data under Colombian Law 1581 of 2012 and, if you are in the European Union, the GDPR.',
             intro: `This website, CTG Code, is operated by ${controller} (hereinafter, "CTG Code" or the "Data Controller"). We take your privacy and the protection of your personal data very seriously. This Privacy Policy describes what data we collect, why, on what legal basis, who we share it with, how long we keep it and how you can exercise your rights, in accordance with Law 1581 of 2012, Decree 1377 of 2013 and other regulations in force in the Republic of Colombia and, when you are in the European Union or the European Economic Area, with Regulation (EU) 2016/679 (GDPR).`,
             sections: [
                 {
@@ -1329,7 +1329,7 @@ const en: LocaleSchema = {
         metaTitle: 'Agenda',
         seoTitle: 'Book a video call with CTG Code',
         metaDescription:
-            'Book a video call with CTG Code in your local time. We meet from Cartagena de Indias and from Spain; you get the invitation with a Google Meet link right away.',
+            'Book a video call with CTG Code in your local time. We meet from Cartagena and from Spain; you get the Google Meet invitation right away.',
         eyebrow: 'agenda · video call',
         title: 'Let’s set a course on a video call',
         titleMark: 'course',

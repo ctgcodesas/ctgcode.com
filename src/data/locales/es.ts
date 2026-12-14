@@ -1101,7 +1101,7 @@ const es: LocaleSchema = {
         privacy: {
             title: 'Política de Privacidad',
             summary:
-                'Cómo CTG Code recopila, usa y protege tus datos personales conforme a la Ley 1581 de 2012 de Colombia y, para quienes están en la Unión Europea, al Reglamento General de Protección de Datos (RGPD).',
+                'Cómo CTG Code recopila, usa y protege tus datos personales según la Ley 1581 de 2012 de Colombia y, si estás en la Unión Europea, el RGPD.',
             intro: `El presente sitio web CTG Code es operado por ${responsable} (en adelante, «CTG Code» o el «Responsable»). Nos tomamos muy en serio la privacidad y la protección de tus datos personales. Esta Política de Privacidad describe qué datos recopilamos, para qué, con qué base legal, con quién los compartimos, cuánto tiempo los conservamos y cómo puedes ejercer tus derechos, de acuerdo con la Ley 1581 de 2012, el Decreto 1377 de 2013 y demás normas vigentes en la República de Colombia y, cuando te encuentres en la Unión Europea o el Espacio Económico Europeo, con el Reglamento (UE) 2016/679 (RGPD).`,
             sections: [
                 {
@@ -1329,7 +1329,7 @@ const es: LocaleSchema = {
         metaTitle: 'Agenda',
         seoTitle: 'Agenda una videollamada con CTG Code',
         metaDescription:
-            'Reserva una videollamada con CTG Code en tu hora local. Atendemos desde Cartagena de Indias y desde España; recibes la invitación con enlace de Google Meet al instante.',
+            'Reserva una videollamada con CTG Code en tu hora local. Atendemos desde Cartagena y desde España; recibes al instante la invitación con Google Meet.',
         eyebrow: 'agenda · videollamada',
         title: 'Fijemos rumbo en una videollamada',
         titleMark: 'rumbo',
