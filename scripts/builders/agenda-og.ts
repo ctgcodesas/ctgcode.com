@@ -35,8 +35,8 @@ export async function buildAgendaOG(builder: OGImageBuilder): Promise<void> {
   for (const [lang, content] of Object.entries(locales)) {
     const html = await createOGHTML({ ...content, logoBase64 });
 
-    const outputPath = path.resolve(`./public/images/og/${lang}/agenda.png`);
+    const outputPath = path.resolve(`./public/images/og/${lang}/agenda.jpg`);
     await builder.generateImage({ html, outputPath });
-    console.log(`  -> Creada: public/images/og/${lang}/agenda.png`);
+    console.log(`  -> Creada: public/images/og/${lang}/agenda.jpg`);
   }
 }

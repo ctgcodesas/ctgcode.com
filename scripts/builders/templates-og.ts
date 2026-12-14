@@ -13,7 +13,7 @@ interface LocaleContent {
  * idiomas).
  *
  * El nombre del archivo NO es libre: el Layout construye la URL como
- * `/images/og/{lang}/{pageName}.png` por plantilla de cadena, así que si el
+ * `/images/og/{lang}/{pageName}.jpg` por plantilla de cadena, así que si el
  * PNG no existe se publica un og:image roto sin que nada falle. Las claves de
  * aquí abajo son exactamente los `pageName` de esas páginas.
  */
@@ -73,10 +73,10 @@ export async function buildTemplatesOG(builder: OGImageBuilder): Promise<void> {
       const html = await createOGHTML({ ...content, logoBase64 });
 
       const outputPath = path.resolve(
-        `./public/images/og/${lang}/${pageName}.png`,
+        `./public/images/og/${lang}/${pageName}.jpg`,
       );
       await builder.generateImage({ html, outputPath });
-      console.log(`  -> Creada: public/images/og/${lang}/${pageName}.png`);
+      console.log(`  -> Creada: public/images/og/${lang}/${pageName}.jpg`);
     }
   }
 }

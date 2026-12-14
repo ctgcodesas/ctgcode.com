@@ -66,7 +66,7 @@ const { lang, template } = Astro.props;
 
 /* clave → pageName interno. De él salen la canónica (vía pageSlug), los
    hreflang y la ruta de la imagen OG, así que tiene que existir su caso en el
-   switch de pageSlug() y su PNG en public/images/og/{es,en}/. */
+   switch de pageSlug() y su JPEG en public/images/og/{es,en}/. */
 const PAGE_NAMES: Record<TemplateKey, string> = {
   professionalServices: "template-professional-services",
   localBusiness: "template-local-business",

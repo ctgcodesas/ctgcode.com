@@ -34,13 +34,13 @@ const siteUrl = siteConfig.url;
 const canonicalUrl = `${siteUrl}${localizedPath(lang, pageSlug(lang, pageName))}`;
 /* Vistas SIN tarjeta propia. La 404 es la única, y a propósito: la tarjeta no
    se llega a pintar nunca —el rastreador pide la URL rota, recibe un 404 y ahí
-   no monta previsualización—, así que generar dos PNG de un cuarto de mega en
+   no monta previsualización—, así que generar dos imágenes en
    cada build era trabajo para nadie. Se le sirve el respaldo para no apuntar a
    un fichero que no existe. */
 const OG_LESS_PAGES = new Set(['404']);
 const ogImageUrl = OG_LESS_PAGES.has(pageName)
   ? `${siteUrl}${siteConfig.fallbackOgImage}`
-  : `${siteUrl}/images/og/${lang}/${pageName}.png`;
+  : `${siteUrl}/images/og/${lang}/${pageName}.jpg`;
 
 // hreflang: cada idioma es una URL real —y con su propio slug—; se lo
 // decimos a Google explícitamente.
@@ -136,7 +136,7 @@ const schema = buildSchema({
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogTitle} />

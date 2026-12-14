@@ -28,6 +28,11 @@ interface OGTemplateContent {
   scene?: OGScene;
 }
 
+/** Calidad JPEG de las tarjetas: sin artefactos visibles en el degradado. */
+const OG_JPEG_QUALITY = 90;
+/** Techo por tarjeta: WhatsApp deja de previsualizar por encima de ~300 KB. */
+const OG_MAX_BYTES = 300 * 1024;
+
 export class OGImageBuilder {
   private browser: Browser | null = null;
 
@@ -45,9 +50,8 @@ export class OGImageBuilder {
 
     try {
       // 1200×630 exactos (la medida canónica de Open Graph). Se renderiza a
-      // escala 1 —no 2— para que el PNG pese lo que debe: las vistas previas
-      // de WhatsApp fallan por encima de ~300 KB y el resto de plataformas
-      // reescalan igualmente hacia abajo.
+      // escala 1 —no 2—: las vistas previas de WhatsApp fallan por encima de
+      // ~300 KB y el resto de plataformas reescalan igualmente hacia abajo.
       await page.setViewport({ width, height, deviceScaleFactor: 1 });
       await page.setContent(html, { waitUntil: 'load' });
       // Las fuentes van embebidas (base64): esperamos a que estén listas para
@@ -57,11 +61,26 @@ export class OGImageBuilder {
       const dirPath = path.dirname(outputPath);
       await fs.mkdir(dirPath, { recursive: true });
 
+      // JPEG, no PNG: Chromium tramea (dithering) los degradados del
+      // atardecer para que no se vean bandas, y el de Linux del CI lo hace con
+      // el doble de ruido que en local. Ese ruido es invisible, pero el PNG lo
+      // comprime fatal (~360 KB, por encima del límite de WhatsApp); el JPEG
+      // apenas lo nota (~70–80 KB) y a esta calidad no se distingue.
       await page.screenshot({
         path: outputPath,
-        type: 'png',
+        type: 'jpeg',
+        quality: OG_JPEG_QUALITY,
         clip: { x: 0, y: 0, width, height }
       });
+
+      // Guarda: si una tarjeta vuelve a engordar, el build falla aquí y no
+      // en silencio en las vistas previas de WhatsApp.
+      const { size } = await fs.stat(outputPath);
+      if (size > OG_MAX_BYTES) {
+        throw new Error(
+          `OG demasiado pesada: ${path.relative(process.cwd(), outputPath)} ocupa ${Math.round(size / 1024)} KB (máximo ${OG_MAX_BYTES / 1024} KB).`
+        );
+      }
     } finally {
       await page.close();
     }

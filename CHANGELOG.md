@@ -1075,3 +1075,15 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 - CSP: `connect-src` admite `agenda.ctgcode.com` y `challenges.cloudflare.com`; `script-src` y `frame-src` admiten `challenges.cloudflare.com`.
 - La reserva dispara `generate_lead` con `form_name: "agenda"` (gtag), igual que el formulario de contacto.
 - El CTA estrena un estado **desactivado** (`<button disabled>`, o `aria-disabled="true"` en un enlace): en gris, sin órbita, faro ni aire caliente, y sin romper el molde al pasar. En la agenda lo lleva el envío mientras no hay hora elegida, con un aviso al pasar el puntero («Elige una hora para continuar»).
+
+## [1.1.1] - 2026-12-14
+
+### Corregido
+
+- Las imágenes Open Graph pasan de PNG a **JPEG**: las que se publicaban pesaban ~340–370 KB, por encima de los ~300 KB a partir de los cuales WhatsApp deja de mostrar la vista previa de un enlace. Ahora rondan los 60–90 KB con el mismo aspecto. Las URL cambian de `/images/og/<lang>/<pageName>.png` a `.jpg`.
+
+### Técnico
+
+- La causa era el tramado (_dithering_) que Chromium aplica a los degradados del atardecer: el Chromium de Linux del CI lo hace con el doble de ruido que en local, y el PNG comprime ese ruido fatal (las PNG versionadas pesaban ~290 KB; las publicadas, ~360 KB). El JPEG apenas lo nota.
+- `OGImageBuilder.generateImage` captura en JPEG calidad 90 (`OG_JPEG_QUALITY`) y **falla el build** si una tarjeta supera 300 KB (`OG_MAX_BYTES`), para que no vuelva a pasar en silencio.
+- `Layout.astro` construye `og:image` con `.jpg` y declara `og:image:type` `image/jpeg`; `fallbackOgImage` apunta a `/images/og/es/home.jpg`.

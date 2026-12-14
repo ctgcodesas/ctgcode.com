@@ -57,9 +57,9 @@ export async function buildLegalOG(builder: OGImageBuilder): Promise<void> {
     for (const [lang, content] of Object.entries(locales)) {
       const html = await createOGHTML({ ...content, logoBase64 });
 
-      const outputPath = path.resolve(`./public/images/og/${lang}/${page}.png`);
+      const outputPath = path.resolve(`./public/images/og/${lang}/${page}.jpg`);
       await builder.generateImage({ html, outputPath });
-      console.log(`  -> Creada: public/images/og/${lang}/${page}.png`);
+      console.log(`  -> Creada: public/images/og/${lang}/${page}.jpg`);
     }
   }
 }

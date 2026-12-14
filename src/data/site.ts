@@ -4,8 +4,8 @@ export const siteConfig = {
     // Dominio de producción: base de las canónicas, hreflang y OG.
     url: 'https://ctgcode.com',
     // Respaldo cuando una vista no tenga su propia tarjeta en
-    // /images/og/<lang>/<pageName>.png: se sirve la del inicio en español.
-    fallbackOgImage: '/images/og/es/home.png',
+    // /images/og/<lang>/<pageName>.jpg: se sirve la del inicio en español.
+    fallbackOgImage: '/images/og/es/home.jpg',
     // API de la agenda (VPS propio) y clave PÚBLICA del widget de Cloudflare
     // Turnstile que la protege. La clave secreta vive solo en el servidor.
     agenda: {
