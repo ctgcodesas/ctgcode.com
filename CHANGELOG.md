@@ -1119,3 +1119,9 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 
 - `components/pages/Agenda/dial-codes.ts`: tabla zona IANA → prefijo UIT generada desde `zone.tab` de la base tz (incluye alias antiguos como Asia/Calcutta o Europe/Kiev), agrupada por prefijo, más un número de ejemplo por país para los más habituales y uno genérico para el resto. El placeholder deja de venir de los locales: no depende del idioma.
 - `LangNotice` recibe `pageName` y resuelve el destino con `pageSlug`, igual que la Navbar.
+
+## [1.1.4] - 2026-12-14
+
+### Cambiado
+
+- El campo «Motivo» de la agenda deja de poder redimensionarse (sin el tirador de la esquina), igual que el textarea del formulario de contacto: la bitácora conserva su composición.

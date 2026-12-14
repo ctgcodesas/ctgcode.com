@@ -629,7 +629,7 @@
 }
 
 .agd-textarea {
-  resize: vertical;
+  resize: none;
   min-height: 5.5rem;
 }
 
