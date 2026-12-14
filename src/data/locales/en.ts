@@ -1370,7 +1370,6 @@ const en: LocaleSchema = {
             company: 'Company',
             companyPlaceholder: 'Where you work',
             phone: 'Phone / WhatsApp',
-            phonePlaceholder: '+1 305 000 0000',
             language: 'Meeting language',
             languageEs: 'Spanish',
             languageEn: 'English',

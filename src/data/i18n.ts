@@ -609,7 +609,6 @@ export type LocaleSchema = {
             company: string;
             companyPlaceholder: string;
             phone: string;
-            phonePlaceholder: string;
             language: string;
             languageEs: string;
             languageEn: string;

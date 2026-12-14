@@ -1104,3 +1104,18 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 
 - La agenda envía `privacy_consent: true` y la API guarda la constancia (fecha y versión de la política); Formspree recibe el mismo campo en el correo del formulario de contacto.
 - `ConsentCheck` conserva el `<input type="checkbox" required>` nativo, invisible y del tamaño de la marca, para mantener teclado, foco, lector de pantalla y el aviso de validación del navegador.
+
+## [1.1.3] - 2026-12-14
+
+### Cambiado
+
+- En la agenda, el ejemplo del campo de teléfono / WhatsApp es un **número completo del país del visitante**, deducido de su zona horaria: «+34 600 000 000» en Madrid, «+52 55 0000 0000» en Ciudad de México, «+1 305 000 0000» en Nueva York. Cambia si se cambia la zona en el selector. Si la zona no corresponde a ningún país (UTC, Etc/…), se muestra el de Colombia, «+57 300 000 0000», que es también el que se ve antes de que cargue el script.
+
+### Corregido
+
+- El aviso de idioma disponible («This page is also available in English» y su par) llevaba siempre a la portada del otro idioma. Ahora lleva a la misma página traducida, como el selector de idioma de la navbar.
+
+### Técnico
+
+- `components/pages/Agenda/dial-codes.ts`: tabla zona IANA → prefijo UIT generada desde `zone.tab` de la base tz (incluye alias antiguos como Asia/Calcutta o Europe/Kiev), agrupada por prefijo, más un número de ejemplo por país para los más habituales y uno genérico para el resto. El placeholder deja de venir de los locales: no depende del idioma.
+- `LangNotice` recibe `pageName` y resuelve el destino con `pageSlug`, igual que la Navbar.

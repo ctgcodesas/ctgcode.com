@@ -6,6 +6,8 @@
  * POST /v1/bookings con el token de Turnstile → confirmación (Meet + .ics).
  */
 
+import { phoneExampleForTimeZone } from "./dial-codes";
+
 type Texts = {
   status: Record<"loading" | "empty" | "pickDay" | "pickTime" | "slotsAvailable" | "noneAvailable", string>;
   periods: Record<"morning" | "afternoon" | "evening", string>;
@@ -76,6 +78,7 @@ export function initAgenda(): void {
     again: $<HTMLButtonElement>("[data-again]"),
     details: document.getElementById("agenda-details") as HTMLElement,
     timeSection: document.getElementById("agenda-time") as HTMLElement,
+    phone: $<HTMLInputElement>("[data-phone]"),
   };
 
   const detectedTz = safeTz(Intl.DateTimeFormat().resolvedOptions().timeZone) ?? "UTC";
@@ -569,8 +572,16 @@ export function initAgenda(): void {
     }),
   );
 
+  // El prefijo del teléfono sigue a la zona elegida (Madrid → +34, Bogotá →
+  // +57…); si la zona no se reconoce, Colombia, de donde somos.
+  const updatePhone = () => {
+    els.phone.placeholder = phoneExampleForTimeZone(state.tz);
+  };
+  updatePhone();
+
   els.tz.addEventListener("change", () => {
     state.tz = safeTz(els.tz.value) ?? detectedTz;
+    updatePhone();
     // El día elegido puede no existir igual en la nueva zona: se conserva la
     // hora elegida (es un instante) y se recalcula todo a su alrededor.
     if (state.slot) state.day = dayKey(state.slot);

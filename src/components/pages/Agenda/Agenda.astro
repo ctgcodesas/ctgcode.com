@@ -21,6 +21,7 @@ import Layout from "../../../layouts/Layout.astro";
 import Navbar from "../../global/Navbar/Navbar.astro";
 import Footer from "../../global/Footer/Footer.astro";
 import LangNotice from "../../global/LangNotice/LangNotice.astro";
+import { phoneExampleForTimeZone } from "./dial-codes";
 import ConsentCheck from "../../ui/ConsentCheck/ConsentCheck.astro";
 import CTA from "../../ui/CTA/CTA.astro";
 import Seascape from "../../backdrop/Seascape/Seascape.astro";
@@ -229,7 +230,7 @@ const clocks = [
                   <label class="agd-field">
                     <span class="agd-label">{t.form.phone} <em class="agd-optional">· {t.form.optional}</em></span>
                     <input class="agd-input" type="tel" name="phone" autocomplete="tel"
-                      placeholder={t.form.phonePlaceholder} maxlength="40" />
+                      placeholder={phoneExampleForTimeZone(null)} maxlength="40" data-phone />
                   </label>
                 </div>
 
@@ -306,7 +307,7 @@ const clocks = [
 
   <Footer lang={lang} />
 
-  <LangNotice lang={lang} />
+  <LangNotice lang={lang} pageName="agenda" />
 
   <script type="application/json" id="agd-config" is:inline set:html={JSON.stringify(config)} />
 </Layout>

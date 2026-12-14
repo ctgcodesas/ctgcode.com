@@ -5,18 +5,22 @@
  * Si el idioma del navegador difiere del de la página Y existe esa versión,
  * muestra un aviso discreto (en el idioma de destino) invitando a cambiar.
  * NO redirige solo: únicamente al pulsar el enlace. Se recuerda el descarte.
+ * El enlace lleva a ESTA misma página en el otro idioma (como el switch de la
+ * navbar), no a la portada: con `pageName` se resuelve su slug traducido.
  *
  * Renderiza una tarjeta oculta por cada otro idioma disponible; el script
  * revela la que coincide con `navigator.language`. Estilos en lang-notice.css.
  */
-import { locales, localizedPath, type LocaleSchema } from "../../../data/i18n";
+import { locales, localizedPath, pageSlug, type LocaleSchema } from "../../../data/i18n";
 import "./LangNotice.css";
 
 interface Props {
   lang: keyof typeof locales;
+  /** Identificador estable de la página (el mismo que recibe la Navbar). */
+  pageName: string;
 }
 
-const { lang } = Astro.props;
+const { lang, pageName } = Astro.props;
 
 const others = (Object.keys(locales) as (keyof typeof locales)[]).filter(
   (l) => l !== lang,
@@ -52,7 +56,7 @@ const others = (Object.keys(locales) as (keyof typeof locales)[]).filter(
 
           <a
             class="ln-action"
-            href={localizedPath(l)}
+            href={localizedPath(l, pageSlug(l, pageName))}
             hreflang={l}
             lang={l}
             data-ln-go
