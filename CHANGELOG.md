@@ -1155,3 +1155,14 @@ Todos los cambios notables en este proyecto serán documentados en este archivo 
 
 - `MeetFab` se reduce a un `IntersectionObserver` que alterna su visibilidad: fuera la animación por `requestAnimationFrame`, la curva cúbica, la red de seguridad y los estados de relevo (`is-open`, `is-instant`, `.hhero-meet.is-handed-off`).
 - El flotante deja de usar `backdrop-filter` (fondo al 92 %, que se lee igual y pinta menos).
+
+## [1.2.2] - 2026-12-14
+
+### Corregido
+
+- **`/404` pedida directamente respondía 200** (un «soft 404»): Cloudflare Pages publica el `404.html` también como página. Ahora responde 404, con la misma página de error, igual que cualquier dirección inexistente.
+
+### Técnico
+
+- Nueva Pages Function `functions/404.ts`: toma el `404.html` publicado (`env.ASSETS`) y lo devuelve con estado 404 y `Cache-Control: no-store`; atiende también `HEAD`.
+- `public/_routes.json` limita el Worker a `/404`. Sin él, wrangler enrutaría todo el sitio por la función; así el resto sigue sirviéndose como estático, sin invocaciones.

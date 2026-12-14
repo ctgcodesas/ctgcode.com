@@ -25,7 +25,8 @@ El proyecto se organiza bajo una arquitectura estática y modular, con Astro com
 ctgcode.com/
 ├── .github/workflows/   # CI/CD: compila sitio + demos y despliega en Cloudflare Pages.
 ├── .vscode/             # Configuración local de VS Code (extensiones, launch del server).
-├── public/              # Estáticos servidos tal cual: favicons, robots.txt, imágenes OG.
+├── functions/           # Cloudflare Pages Functions. Solo `404.ts`: que /404 responda 404 (ver _routes.json).
+├── public/              # Estáticos servidos tal cual: favicons, robots.txt, imágenes OG, _headers y _routes.json.
 ├── scripts/             # Tooling de build en Node: generación de assets del prebuild (OG).
 └── src/                 # Código fuente del sitio.
     ├── assets/          # Recursos del frontend (logo, íconos SVG).
